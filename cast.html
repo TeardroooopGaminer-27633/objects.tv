@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Objects.tv - Cast</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: sans-serif;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding: 12px;
+      flex-wrap: wrap;
+    }
+
+    .custom-btn {
+      display: inline-block;
+      padding: 14px 28px;
+      background-color: #111111;
+      color: #ffffff;
+      text-decoration: none;
+      font-family: sans-serif;
+      font-weight: bold;
+      font-size: 16px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .custom-btn:hover {
+      background-color: #333333;
+      transform: translateY(-2px);
+    }
+
+    .season-btn.active {
+      background-color: #007700;
+    }
+
+    .site-banner {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      height: 180px;
+      overflow: hidden;
+    }
+
+    .site-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .cast-container {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 16px;
+      text-align: center;
+    }
+
+    .season-status {
+      margin: 0 auto 20px;
+      padding: 10px 16px;
+      max-width: 540px;
+      border: 2px solid #111111;
+      border-radius: 8px;
+      background-color: #f2f2f2;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    .season-bar {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 20px 0 28px;
+      flex-wrap: wrap;
+    }
+
+    .cast-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      text-align: left;
+    }
+
+    .cast-card {
+      border: 2px solid #111111;
+      border-radius: 10px;
+      padding: 18px;
+      background-color: #f9f9f9;
+    }
+
+    .cast-card h3 {
+      margin: 0 0 8px;
+    }
+
+    .cast-card p {
+      margin: 0;
+      font-size: 14px;
+      color: #333333;
+    }
+
+    .role-badge {
+      display: inline-block;
+      margin-bottom: 8px;
+      margin-right: 4px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: bold;
+      border-radius: 4px;
+      background-color: #222222;
+      color: #ffffff;
+    }
+
+    .badge-host {
+      background-color: #0055aa;
+    }
+
+    .badge-elim {
+      background-color: #aa1111;
+    }
+
+    .badge-newbie {
+      background-color: #7a28b8;
+    }
+
+    .badge-minor {
+      background-color: #4f5d75;
+    }
+
+    .badge-quit {
+      background-color: #b85d00;
+    }
+
+    .badge-breathed {
+      background-color: #007a87;
+    }
+
+    .badge-final3 {
+      background-color: #007700;
+    }
+
+    .badge-final9 {
+      background-color: #1f6feb;
+    }
+
+    .badge-active {
+      background-color: #444444;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav-bar">
+    <a href="index.html" class="custom-btn">Main page</a>
+    <a href="games.html" class="custom-btn">Games</a>
+    <a href="episodes.html" class="custom-btn">Episodes</a>
+    <a href="cast.html" class="custom-btn">Cast</a>
+  </nav>
+
+  <!-- PNG Banner -->
+  <div class="site-banner">
+    <img src="TDGAP_2_SC.png" alt="Objects.tv Banner" />
+  </div>
+
+  <main class="cast-container">
+    <h1>OBJECTS CAST</h1>
+    <p>Select a season timeline to view its cast.</p>
+
+    <div class="season-bar">
+      <button type="button" class="custom-btn season-btn active" data-season="s1" data-status="Season 1 Standing: Final 3">Season 1 2025-2027</button>
+      <button type="button" class="custom-btn season-btn" data-season="s2" data-status="Season 2 Standing: Final 9">Season 2 2025/2026-2027</button>
+      <button type="button" class="custom-btn season-btn" data-season="s3" data-status="Season 3 Standing: No one has been out yet">season 3 2026-2027</button>
+    </div>
+
+    <div id="season-status" class="season-status">Season 1 Standing: Final 3</div>
+
+    <!-- Season 1 Cast -->
+    <section id="s1" class="cast-grid">
+      <article class="cast-card">
+        <span class="role-badge badge-host">Host</span>
+        <h3>Phonery</h3>
+        <p>Host of Objects Season 1.</p>
+      </article>
+      <article class="cast-card">
+        <span class="role-badge badge-final3">Final 3</span>
+        <h3>Slippery</h3>
+        <p>Made the Final 3 in Season 1.</p>
+      </article>
+      <article class="cast-card">
+        <span class="role-badge badge-elim">3rd Eliminated</span>
+        <h3>Kinemastery</h3>
+        <p>Eliminated 3rd in Season 1.</p>
+      </article>
+      <article class="cast-card">
+        <span class="role-badge badge-elim">5th Eliminated</span>
+        <h3>Vinly</h3>
+        <p>Eliminated 5th in Season 1.</p>
+      </article>
+      <article class="cast-card">
+        <span class="role-badge badge-elim">1st Eliminated</span>
+        <h3>Taco</h3>
+        <p>First contestant eliminated in Season 1.</p>
+      </article>
+      <article class="cast-card">
+        <span class="role-badge badge-final3">Final 3</span>
+        <h3>Gify</h3>
+        <p>Season 1 exclusive contestant who made the Final 3.</p>
+      </article>
+      <article class="cast-card">
+        <span class="role-badge badge-elim">6th Eliminated</span>
+        <h3>Annoynimous Flying Square</h3>
+        <p>Season 1 exclusive contestant, eliminated 6th.</p>
+      </article>
+      <article class="cast-card">
+        <span class="role-badge badge-final3">Final 3</span>
+        <h3>Spongy</h3>
+        <p>Made the Final 3 in Season 1.</p>
+      </article>
+      <article class="cast-card">
+        <span class="role-badge badge-elim">2nd Eliminated</span>
+        <h3>Puffbill</h3>
+        <p>Eliminated 2nd in Season 1.</p>
+      </article>
+      <article class="cast-card">
+        <span class="role-badge badge-breathed">Got Breathed</span>
+        <h3>Non-Existy Older Brother</h3>
+        <p>Air molecule in Season 1 who got breathed.</p>
+      </article>
+      <article class="cast-card">
+        <span class="role-badge badge-quit">Contestant &amp; Quit</span>
+        <h3>Traffic Light</h3>
+        <p>Season 1 contestant who quit the competition.</p>
+      </article>
+      <article class="cast-card">
+        <span class="role-badge badge-elim">4th Eliminated</span>
+        <h3>Dream Island</h3>
+        <p>Eliminated 4th in Season 1.</p>
+      </article>
+    </section>
+
+    <!-- Season 2 Cast -->
+    <section id="s2" class="cast-grid hidden">
+      <article class="cast-card">
+        <span class="role-badge badge-host">Host</span>
+        <h3>Phonery</h3>
+        <p>Host of Objects Season 2.</p>
+      </article>
+      <article class="cast-card">
+        <span class="role-badge badge-final9">Final 9</span>
+        <h3>Slippery</h3>
+        <p>In the Final 9 of Season 2.</p>
+      </article>
+      <article class="cast-card">
+        <span class="role-badge badge-final9">Final 9</span>
+        <h3>Kinemastery</h3>
+        <p>In the Final 9 of Season 2.</p>
+      </article>
+      <article class="cast-card">
+        <span class="role-badge badge-elim">1st Eliminated</span>
+        <h3>Vinly</h3>
+        <p>First contestant eliminated in Season 2.</p>
+      </article>
+      <article class="cast-card">
+        <span class="role-badge badge-final9">Final 9</span>
+        <h3>Taco</h3>
+        <p>In the Final 9 of Season 2.</p>
+      </article>
+      <article class="cast-card">
+        <span class="role-badge badge-final9">Final 9</span>
+        <h3>Spongy</h3>
+        <p>In the Final 9 of Season 2.</p>
+      </article>
+      <article class="cast-card">
+        <span class="role-badge badge-final9">Final 9</span>
+        <h3>Puffbill</h3>
+        <p>In the Final 9 of Season 2.</p>
+      </article>
+      <article class="cast-card">
+        <span class="role-badge badge-newbie">Newbie</span>
+        <span class="role-badge badge-final9">Final 9</span>
+        <h3>Rulery</h3>
+        <p>Season 2 newcomer in the Final 9.</p>
+      </article>
+      <article class="cast-card">
+        <span class="role-badge badge-newbie">Newbie</span>
+        <span class="role-badge badge-final9">Final 9</span>
+        <h3>Granade</h3>
+        <p>Season 2 newcomer in the Final 9.</p>
+      </article>
+      <article class="cast-card">
+        <span class="role-badge badge-newbie">Newbie</span>
+        <span class="role-badge badge-final9">Final 9</span>
+        <h3>Meatshoe</h3>
+        <p>Season 2 newcomer in the Final 9.</p>
+      </article>
+      <article class="cast-card">
+        <span class="role-badge badge-newbie">Newbie</span>
+        <span class="role-badge badge-final9">Final 9</span>
+        <h3>Oreo</h3>
+        <p>Season 2 newcomer in the Final 9.</p>
+      </article>
+      <article class="cast-card">
+        <span class="role-badge badge-newbie">Newbie</span>
+        <span class="role-badge badge-minor">Minor Character</span>
+        <h3>Funny Hat Coiny</h3>
+        <p>Old Season 2 newbie and minor character.</p>
+      </article>
+    </section>
+
+    <!-- Season 3 Cast (Alternate Universe) -->
+    <section id="s3" class="cast-grid hidden">
+      <article class="cast-card">
+        <span class="role-badge badge-host">Host</span>
+        <h3>Teardrop Gaming</h3>
+        <p>Channel owner and host of Objects Season 3 (Alternate Universe).</p>
+      </article>
+      <article class="cast-card">
+        <span class="role-badge badge-active">No Eliminations Yet</span>
+        <h3>Crackers</h3>
+        <p>Season 3 contestant (Alternate Universe) — still in.</p>
+      </article>
+      <article class="cast-card">
+        <span class="role-badge badge-active">No Eliminations Yet</span>
+        <h3>Backpack</h3>
+        <p>Season 3 contestant (Alternate Universe) — still in.</p>
+      </article>
+      <article class="cast-card">
+        <span class="role-badge badge-active">No Eliminations Yet</span>
+        <h3>Credit Card</h3>
+        <p>Season 3 contestant (Alternate Universe) — still in.</p>
+      </article>
+      <article class="cast-card">
+        <span class="role-badge badge-active">No Eliminations Yet</span>
+        <h3>Cyanide</h3>
+        <p>Pencil-styled contestant in Season 3 (Alternate Universe) — still in.</p>
+      </article>
+      <article class="cast-card">
+        <span class="role-badge badge-active">No Eliminations Yet</span>
+        <h3>Mouthy coffe cup bag</h3>
+        <p>Season 3 contestant (Alternate Universe) — still in.</p>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll(".season-btn");
+    const sections = document.querySelectorAll(".cast-grid");
+    const statusBox = document.getElementById("season-status");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.season;
+
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        statusBox.textContent = btn.dataset.status;
+
+        sections.forEach((sec) => {
+          sec.classList.toggle("hidden", sec.id !== targetId);
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

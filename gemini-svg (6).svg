@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 620" width="460" height="620" role="img" aria-label="Realm of the Objects Chess Duel Medieval Book Cover">
+  <defs>
+    <linearGradient id="coverLeather" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#321c0e" />
+      <stop offset="55%" stop-color="#1d0f07" />
+      <stop offset="100%" stop-color="#110804" />
+    </linearGradient>
+    <linearGradient id="spineGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6e4511" />
+      <stop offset="50%" stop-color="#e3b13c" />
+      <stop offset="100%" stop-color="#5c380c" />
+    </linearGradient>
+    <linearGradient id="badgeFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4e2b10" />
+      <stop offset="100%" stop-color="#2b1606" />
+    </linearGradient>
+    <filter id="dropShadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000000" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  
+  <g filter="url(#dropShadow)">
+    <rect x="20" y="16" width="420" height="588" rx="14" fill="url(#coverLeather)" stroke="#090402" stroke-width="6" />
+    
+    <rect x="20" y="16" width="34" height="588" rx="10" fill="url(#spineGold)" stroke="#090402" stroke-width="4" />
+    
+    <rect x="68" y="30" width="358" height="560" rx="8" fill="none" stroke="#ffcf56" stroke-width="2" stroke-opacity="0.45" />
+  </g>
+
+  
+  <text x="86" y="74" fill="#ffcf56" font-family="&#39;Trebuchet MS&#39;, Arial, sans-serif" font-size="14" font-weight="bold" letter-spacing="2.5">
+    MEDIEVAL TACTICAL DEMO
+  </text>
+
+  <text x="86" y="132" fill="#fff7e6" font-family="Georgia, &#39;Times New Roman&#39;, serif" font-size="48" font-weight="bold" stroke="#000000" stroke-width="2">
+    CHESS DUEL
+  </text>
+
+  <text x="86" y="166" fill="#e3be78" font-family="&#39;Trebuchet MS&#39;, Arial, sans-serif" font-size="18" font-weight="bold" letter-spacing="1">
+    Realm of the Objects
+  </text>
+
+  
+  <line x1="86" y1="188" x2="408" y2="188" stroke="#ffcf56" stroke-width="2" stroke-opacity="0.5" />
+
+  
+  
+  <g transform="translate(86, 212)">
+    <rect width="150" height="106" rx="6" fill="url(#badgeFill)" stroke="#ffcf56" stroke-width="2.5" />
+    <text x="75" y="54" text-anchor="middle" fill="#fff7e6" font-size="36">♞</text>
+    <text x="75" y="84" text-anchor="middle" fill="#ffcf56" font-family="&#39;Trebuchet MS&#39;, Arial, sans-serif" font-size="13" font-weight="bold">
+      Animated Knight
+    </text>
+  </g>
+
+  
+  <g transform="translate(258, 212)">
+    <rect width="150" height="106" rx="6" fill="url(#badgeFill)" stroke="#ffcf56" stroke-width="2.5" />
+    <text x="75" y="54" text-anchor="middle" fill="#fff7e6" font-size="36">♝</text>
+    <text x="75" y="84" text-anchor="middle" fill="#ffcf56" font-family="&#39;Trebuchet MS&#39;, Arial, sans-serif" font-size="13" font-weight="bold">
+      Mage-Slipper
+    </text>
+  </g>
+
+  
+  <g transform="translate(86, 336)">
+    <rect width="150" height="106" rx="6" fill="url(#badgeFill)" stroke="#ffcf56" stroke-width="2.5" />
+    <text x="75" y="54" text-anchor="middle" fill="#fff7e6" font-size="36">♜</text>
+    <text x="75" y="84" text-anchor="middle" fill="#ffcf56" font-family="&#39;Trebuchet MS&#39;, Arial, sans-serif" font-size="13" font-weight="bold">
+      Master of Souls
+    </text>
+  </g>
+
+  
+  <g transform="translate(258, 336)">
+    <rect width="150" height="106" rx="6" fill="url(#badgeFill)" stroke="#ffcf56" stroke-width="2.5" />
+    <text x="75" y="54" text-anchor="middle" fill="#fff7e6" font-size="36">♛</text>
+    <text x="75" y="84" text-anchor="middle" fill="#ffcf56" font-family="&#39;Trebuchet MS&#39;, Arial, sans-serif" font-size="13" font-weight="bold">
+      Queen Traffic
+    </text>
+  </g>
+
+  
+  <rect x="86" y="466" width="322" height="58" rx="6" fill="#120904" stroke="#e3be78" stroke-width="1.5" />
+  <text x="247" y="491" text-anchor="middle" fill="#fff7e6" font-family="Georgia, &#39;Times New Roman&#39;, serif" font-size="15" font-style="italic">
+    Quest for the Golden Cake
+  </text>
+  <text x="247" y="512" text-anchor="middle" fill="#e3be78" font-family="&#39;Trebuchet MS&#39;, Arial, sans-serif" font-size="12" font-weight="bold">
+    Phoneryton • Nikey • Zombie • Finale
+  </text>
+
+  
+  <line x1="86" y1="546" x2="408" y2="546" stroke="#ffcf56" stroke-width="1.5" stroke-opacity="0.35" />
+  <text x="86" y="570" fill="#f6e7c8" font-family="&#39;Trebuchet MS&#39;, Arial, sans-serif" font-size="13" font-weight="bold" letter-spacing="1">
+    MEDIEVAL DEMO
+  </text>
+  <text x="408" y="570" text-anchor="end" fill="#ffcf56" font-family="&#39;Trebuchet MS&#39;, Arial, sans-serif" font-size="13" font-weight="bold" letter-spacing="1">
+    ZIP EDITION
+  </text>
+</svg>

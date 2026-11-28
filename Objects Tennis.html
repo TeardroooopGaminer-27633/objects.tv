@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Objects Tennis</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #141824;
+      color: #ffffff;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
+    .hud {
+      width: 720px;
+      max-width: 95vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding: 10px 16px;
+      background: #1e2436;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    canvas {
+      width: 720px;
+      max-width: 95vw;
+      height: auto;
+      aspect-ratio: 720 / 440;
+      background: #1b6b3a;
+      border: 4px solid #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      display: block;
+    }
+
+    .controls {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #b8c2dc;
+      text-align: center;
+    }
+
+    button {
+      background: #00b85c;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #00994d;
+    }
+  </style>
+</head>
+<body>
+  <div class="hud">
+    <div>Player: <span id="playerScore">0</span></div>
+    <div>OBJECTS TENNIS</div>
+    <div>CPU: <span id="cpuScore">0</span></div>
+  </div>
+
+  <canvas id="court" width="720" height="440"></canvas>
+
+  <div class="controls">
+    Move with <strong>W / S</strong> or <strong>Up / Down Arrows</strong> (or mouse/touch) &bull;
+    <button id="restartBtn" type="button">Restart Match</button>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("court");
+    const ctx = canvas.getContext("2d");
+    const playerScoreEl = document.getElementById("playerScore");
+    const cpuScoreEl = document.getElementById("cpuScore");
+    const restartBtn = document.getElementById("restartBtn");
+
+    const paddleWidth = 14;
+    const paddleHeight = 82;
+
+    let player = {
+      x: 24,
+      y: canvas.height / 2 - paddleHeight / 2,
+      w: paddleWidth,
+      h: paddleHeight,
+      speed: 6.5,
+      score: 0
+    };
+
+    let cpu = {
+      x: canvas.width - 24 - paddleWidth,
+      y: canvas.height / 2 - paddleHeight / 2,
+      w: paddleWidth,
+      h: paddleHeight,
+      speed: 4.8,
+      score: 0
+    };
+
+    let ball = {
+      x: canvas.width / 2,
+      y: canvas.height / 2,
+      r: 11,
+      vx: 5,
+      vy: 3.2,
+      baseSpeed: 5.5
+    };
+
+    const keys = {};
+    window.addEventListener("keydown", (e) => {
+      keys[e.key.toLowerCase()] = true;
+    });
+    window.addEventListener("keyup", (e) => {
+      keys[e.key.toLowerCase()] = false;
+    });
+
+    canvas.addEventListener("mousemove", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const scaleY = canvas.height / rect.height;
+      const mouseY = (e.clientY - rect.top) * scaleY;
+      player.y = Math.max(0, Math.min(canvas.height - player.h, mouseY - player.h / 2));
+    });
+
+    function resetBall(direction = 1) {
+      ball.x = canvas.width / 2;
+      ball.y = canvas.height / 2;
+      const angle = (Math.random() * 0.7 - 0.35);
+      ball.vx = direction * ball.baseSpeed * Math.cos(angle);
+      ball.vy = ball.baseSpeed * Math.sin(angle);
+    }
+
+    function restartMatch() {
+      player.score = 0;
+      cpu.score = 0;
+      playerScoreEl.textContent = "0";
+      cpuScoreEl.textContent = "0";
+      player.y = canvas.height / 2 - player.h / 2;
+      cpu.y = canvas.height / 2 - cpu.h / 2;
+      resetBall(Math.random() < 0.5 ? 1 : -1);
+    }
+
+    restartBtn.addEventListener("click", restartMatch);
+
+    function update() {
+      if (keys["w"] || keys["arrowup"]) {
+        player.y -= player.speed;
+      }
+      if (keys["s"] || keys["arrowdown"]) {
+        player.y += player.speed;
+      }
+      player.y = Math.max(0, Math.min(canvas.height - player.h, player.y));
+
+      const cpuCenter = cpu.y + cpu.h / 2;
+      if (cpuCenter < ball.y - 8) {
+        cpu.y += cpu.speed;
+      } else if (cpuCenter > ball.y + 8) {
+        cpu.y -= cpu.speed;
+      }
+      cpu.y = Math.max(0, Math.min(canvas.height - cpu.h, cpu.y));
+
+      ball.x += ball.vx;
+      ball.y += ball.vy;
+
+      if (ball.y - ball.r < 0) {
+        ball.y = ball.r;
+        ball.vy *= -1;
+      } else if (ball.y + ball.r > canvas.height) {
+        ball.y = canvas.height - ball.r;
+        ball.vy *= -1;
+      }
+
+      if (
+        ball.x - ball.r < player.x + player.w &&
+        ball.x + ball.r > player.x &&
+        ball.y + ball.r > player.y &&
+        ball.y - ball.r < player.y + player.h &&
+        ball.vx < 0
+      ) {
+        const hitPos = (ball.y - (player.y + player.h / 2)) / (player.h / 2);
+        const speed = Math.min(11, Math.hypot(ball.vx, ball.vy) * 1.06);
+        ball.vx = Math.abs(speed * Math.cos(hitPos * 0.8));
+        ball.vy = speed * Math.sin(hitPos * 0.8);
+      }
+
+      if (
+        ball.x + ball.r > cpu.x &&
+        ball.x - ball.r < cpu.x + cpu.w &&
+        ball.y + ball.r > cpu.y &&
+        ball.y - ball.r < cpu.y + cpu.h &&
+        ball.vx > 0
+      ) {
+        const hitPos = (ball.y - (cpu.y + cpu.h / 2)) / (cpu.h / 2);
+        const speed = Math.min(11, Math.hypot(ball.vx, ball.vy) * 1.06);
+        ball.vx = -Math.abs(speed * Math.cos(hitPos * 0.8));
+        ball.vy = speed * Math.sin(hitPos * 0.8);
+      }
+
+      if (ball.x + ball.r < 0) {
+        cpu.score += 1;
+        cpuScoreEl.textContent = cpu.score;
+        resetBall(1);
+      } else if (ball.x - ball.r > canvas.width) {
+        player.score += 1;
+        playerScoreEl.textContent = player.score;
+        resetBall(-1);
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Court boundary & center line
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.7)";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(14, 14, canvas.width - 28, canvas.height - 28);
+
+      ctx.setLineDash([10, 10]);
+      ctx.beginPath();
+      ctx.moveTo(canvas.width / 2, 16);
+      ctx.lineTo(canvas.width / 2, canvas.height - 16);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Player paddle
+      ctx.fillStyle = "#4da6ff";
+      ctx.fillRect(player.x, player.y, player.w, player.h);
+
+      // CPU paddle
+      ctx.fillStyle = "#ff6b6b";
+      ctx.fillRect(cpu.x, cpu.y, cpu.w, cpu.h);
+
+      // Tennis ball
+      ctx.beginPath();
+      ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+      ctx.fillStyle = "#d9ff3d";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#ffffff";
+      ctx.stroke();
+    }
+
+    function loop() {
+      update();
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    resetBall(1);
+    loop();
+  </script>
+</body>
+</html>

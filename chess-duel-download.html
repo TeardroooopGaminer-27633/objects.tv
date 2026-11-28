@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Realm of the Objects: Chess Duel [DEMO] — Download</title>
+  <style>
+    :root {
+      --wood-light: #b98553;
+      --wood-mid: #9e6b3b;
+      --wood-dark: #7d4f26;
+      --wood-border: #4e2d10;
+      --cream: #fff7e6;
+      --parchment: #f6e7c8;
+      --accent-gold: #ffcf56;
+      --accent-green: #69e05a;
+      --link-cyan: #7be8ff;
+      --shadow: rgba(24, 10, 0, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      color: var(--cream);
+      background-color: var(--wood-mid);
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 224, 180, 0.05) 0px,
+          rgba(255, 224, 180, 0.05) 2px,
+          rgba(42, 18, 2, 0.08) 2px,
+          rgba(42, 18, 2, 0.08) 6px
+        ),
+        repeating-linear-gradient(
+          180deg,
+          rgba(255, 215, 165, 0.04) 0px,
+          rgba(255, 215, 165, 0.04) 14px,
+          rgba(55, 24, 4, 0.11) 14px,
+          rgba(55, 24, 4, 0.11) 28px
+        ),
+        linear-gradient(135deg, var(--wood-light) 0%, var(--wood-mid) 52%, var(--wood-dark) 100%);
+    }
+
+    .page-wrap {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 0 0 44px;
+    }
+
+    .showcase {
+      position: relative;
+      width: 100%;
+      max-width: 1240px;
+      min-height: 690px;
+      overflow: hidden;
+      border-bottom: 4px solid var(--wood-border);
+      box-shadow: 0 18px 45px var(--shadow);
+      background:
+        radial-gradient(circle at 72% 24%, rgba(255, 225, 160, 0.16), transparent 55%),
+        linear-gradient(180deg, rgba(60, 30, 8, 0.18), rgba(35, 15, 3, 0.42));
+    }
+
+    /* Medieval case / banner art on the left */
+    .case-art {
+      position: absolute;
+      left: -26px;
+      top: -18px;
+      width: 470px;
+      height: 630px;
+      transform: rotate(-16deg);
+      background: linear-gradient(165deg, #2a180c 0%, #140b05 100%);
+      border: 6px solid #0d0703;
+      border-radius: 14px;
+      box-shadow:
+        14px 20px 36px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 3px rgba(255, 207, 86, 0.35);
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 1;
+      user-select: none;
+    }
+
+    .case-kicker {
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      font-weight: bold;
+    }
+
+    .case-title {
+      margin: 8px 0 0;
+      font-size: 2.35rem;
+      line-height: 1.02;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-shadow: 3px 3px 0 #000;
+    }
+
+    .case-sub {
+      margin-top: 8px;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      font-size: 0.98rem;
+      font-weight: bold;
+      color: #e3be78;
+      letter-spacing: 0.06em;
+    }
+
+    .case-pieces {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .case-piece-badge {
+      background: rgba(66, 36, 12, 0.85);
+      border: 2px solid var(--accent-gold);
+      padding: 8px 10px;
+      text-align: center;
+      box-shadow: 2px 2px 0 #000;
+    }
+
+    .case-piece-badge .sym {
+      font-size: 1.65rem;
+      display: block;
+      color: #fff;
+    }
+
+    .case-piece-badge .lbl {
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      font-size: 0.72rem;
+      font-weight: bold;
+      color: var(--accent-gold);
+    }
+
+    .case-footer-tag {
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: var(--parchment);
+      border-top: 2px solid rgba(255, 207, 86, 0.25);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .content-col {
+      position: relative;
+      z-index: 2;
+      margin-left: 425px;
+      padding: 48px 34px 44px 16px;
+    }
+
+    .game-title {
+      margin: 0 0 14px;
+      font-size: 3.05rem;
+      line-height: 1.04;
+      font-weight: 700;
+      color: var(--cream);
+      text-shadow:
+        0 3px 0 var(--wood-border),
+        0 6px 14px rgba(0, 0, 0, 0.75);
+    }
+
+    .demo-pill {
+      display: inline-block;
+      vertical-align: middle;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 3px 9px;
+      margin-left: 8px;
+      color: #150b02;
+      background: var(--accent-gold);
+      border: 2px solid var(--wood-border);
+      text-shadow: none;
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+    }
+
+    .description {
+      margin: 0 0 28px;
+      max-width: 670px;
+      font-size: 1.24rem;
+      line-height: 1.4;
+      color: var(--parchment);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.75);
+    }
+
+    .description a {
+      color: var(--link-cyan);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(123, 232, 255, 0.6);
+    }
+
+    .description a:hover {
+      color: #ffffff;
+      border-bottom-color: #ffffff;
+    }
+
+    .description em {
+      font-style: italic;
+    }
+
+    .download-cta {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 390px;
+      padding: 14px 28px 15px;
+      background: linear-gradient(180deg, rgba(168, 118, 68, 0.92) 0%, rgba(122, 79, 41, 0.96) 100%);
+      border: 3px solid var(--cream);
+      border-radius: 16px;
+      color: var(--cream);
+      font-family: Georgia, "Times New Roman", Times, serif;
+      cursor: pointer;
+      box-shadow:
+        0 6px 0 var(--wood-border),
+        0 12px 24px rgba(0, 0, 0, 0.68);
+      text-decoration: none;
+      transition: transform 0.1s ease, filter 0.14s ease;
+    }
+
+    .download-cta:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .download-cta:active {
+      transform: translateY(3px);
+      box-shadow:
+        0 2px 0 var(--wood-border),
+        0 6px 14px rgba(0, 0, 0, 0.68);
+    }
+
+    .download-main {
+      font-size: 2.05rem;
+      font-weight: 700;
+      line-height: 1.1;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+    }
+
+    .download-sub {
+      margin-top: 4px;
+      font-size: 0.96rem;
+      color: var(--parchment);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+    }
+
+    .status-note {
+      margin-top: 10px;
+      min-height: 20px;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      font-size: 0.88rem;
+      color: #8cff8c;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Optional modal for inspecting dialouge.txt via the Objects.tv link */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: #231307;
+      border: 3px solid var(--accent-gold);
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .modal-top h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--accent-gold);
+    }
+
+    .modal-close {
+      background: #4e2d10;
+      color: #fff;
+      border: 1px solid var(--accent-gold);
+      padding: 4px 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .modal-desc {
+      margin: 10px 0 0;
+      font-size: 0.88rem;
+      color: var(--parchment);
+    }
+
+    @media (max-width: 980px) {
+      .case-art {
+        position: relative;
+        left: 0;
+        top: 0;
+        width: 100%;
+        max-width: 460px;
+        height: auto;
+        transform: none;
+        margin: 22px auto 0;
+      }
+
+      .content-col {
+        margin-left: 0;
+        padding: 24px 22px 36px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .game-title {
+        font-size: 2.15rem;
+      }
+
+      .download-cta {
+        min-width: 100%;
+        width: 100%;
+        padding: 12px 16px;
+      }
+
+      .download-main {
+        font-size: 1.55rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <main class="showcase">
+      <div class="case-art" aria-hidden="true">
+        <div>
+          <div class="case-kicker">Medieval Tactical Demo</div>
+          <div class="case-title">Chess Duel</div>
+          <div class="case-sub">Realm of the Objects</div>
+        </div>
+
+        <div class="case-pieces">
+          <div class="case-piece-badge">
+            <span class="sym">♞</span>
+            <span class="lbl">Animated Knight</span>
+          </div>
+          <div class="case-piece-badge">
+            <span class="sym">♝</span>
+            <span class="lbl">Mage-Slipper</span>
+          </div>
+          <div class="case-piece-badge">
+            <span class="sym">♜</span>
+            <span class="lbl">Master of Souls</span>
+          </div>
+          <div class="case-piece-badge">
+            <span class="sym">♛</span>
+            <span class="lbl">Queen Traffic</span>
+          </div>
+        </div>
+
+        <div class="case-footer-tag">
+          <span>MEDIEVAL DEMO</span>
+          <span>HTML DEMO</span>
+        </div>
+      </div>
+
+      <section class="content-col">
+        <h1 class="game-title">
+          Realm of the Objects: Chess Duel<span class="demo-pill">DEMO</span>
+        </h1>
+
+        <p class="description">
+          Originally created as a medieval tactical demo for <a href="#dialouge-preview" id="openScriptLink">Objects.tv</a> and inspired by <em>Battle for Dream Island</em>, Chess Duel is a medieval 5x5 grid battle game in which four objects march across rival courts and undead stages in search of the golden cake.
+        </p>
+
+        <a href="Realm_Of_The_Objects_demo.html" class="download-cta" id="downloadBtn">
+          <span class="download-main">PLAY DEMO</span>
+          <span class="download-sub">Opens Realm_Of_The_Objects_demo.html</span>
+        </a>
+
+        <div id="statusNote" class="status-note" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-bg" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h2 id="modalTitle">dialouge.txt</h2>
+        <button type="button" class="modal-close" id="closeModalBtn">Close</button>
+      </div>
+      <pre id="scriptPre" style="margin:0;padding:10px;background:#120903;border:1px solid #7d4f26;color:#ffe49e;font-size:0.76rem;max-height:240px;overflow:auto;white-space:pre-wrap;"></pre>
+      <p class="modal-desc">Included inside the demo download package.</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DIALOUGE_TXT = `[DEMO]
+hero | Master of the Souls | This Chess Duel build is a demo—expect more chaos in the full release!
+
+[LEVEL_1_PHONERYTON]
+hero | Queen Traffic | King, i am so sorry, we need to kill you!We gotta find the golden cake!
+boss | King Phoneryton VIII | *GASP* I am not letting you guys find it!
+hero | The animated knigth | Shalom,king!
+
+[LEVEL_2_NIKEY]
+boss | Nikey, the Synfoner | You guys are never celebrating christmas again! Can your four objects stay in tune against Nikey, the Synfoner?
+hero | Mage-Slipper | But i celebrate hanukkah!
+boss | Nikey, the Synfoner | Oh...
+hero | Slippery | I had a little draidel, i made it out of clay...
+
+[LEVEL_3_ZOMBIE]
+boss | Zombie | uugh ugggh
+hero | Slippery | oh my godity god, what happened to you
+hero | Gify | Well,s***, we gotta kill him, hes an undead!
+hero | Traffic Ligth | There's a zombie on our wa-ay.
+
+[QUEEN_SACRIFICE]
+hero | Queen Traffic | WE ARE GETTINNG THAT GOLD CAKE!
+boss | King Phoneryton VIII | Gah! Even sacrificed, Queen Traffic stings my crown!
+
+[LEVEL_4_FINALE]
+boss | King Phoneryton VIII (Overlord) | See!I am backity back!
+hero | The Animated Knight | OH please!
+
+----------------------------------------------------------------------
+
+More soon    new dialougue
+`;
+
+      const modal = document.getElementById("previewModal");
+      const scriptPre = document.getElementById("scriptPre");
+
+      document.getElementById("openScriptLink").addEventListener("click", (e) => {
+        e.preventDefault();
+        scriptPre.textContent = DIALOUGE_TXT.trim();
+        modal.classList.add("open");
+      });
+
+      function closeModal() {
+        modal.classList.remove("open");
+      }
+
+      document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Realm of the Objects: Chess Duel | Objects.tv</title>
+  <style>
+    :root {
+      --bg-navy: #000070;
+      --bg-dark: #00003c;
+      --panel: #050563;
+      --panel-alt: #0b0b82;
+      --lime: #00FF00;
+      --lime-soft: #8cff8c;
+      --amber: #ffd24c;
+      --crimson: #ff4d6d;
+      --light-sq: #182b6e;
+      --dark-sq: #091338;
+      --white: #f5f8ff;
+      --muted: #bac7ed;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(0, 255, 0, 0.14), transparent 55%),
+        linear-gradient(180deg, var(--bg-navy) 0%, var(--bg-dark) 100%);
+      color: var(--white);
+      font-family: "Trebuchet MS", "Lucida Sans Unicode", Arial, sans-serif;
+      line-height: 1.45;
+    }
+
+    .app {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 14px 40px;
+    }
+
+    .header {
+      background: var(--panel);
+      border: 3px solid var(--lime);
+      box-shadow: 0 0 0 2px #000, 0 6px 18px rgba(0, 0, 0, 0.5);
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 1.42rem;
+      color: var(--lime);
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    .header p {
+      margin: 2px 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .boss-box {
+      background: #200419;
+      border: 2px solid var(--crimson);
+      padding: 8px 12px;
+      min-width: 270px;
+    }
+
+    .boss-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: bold;
+      color: #ff9eb0;
+      margin-bottom: 5px;
+    }
+
+    .hp-bar {
+      height: 12px;
+      background: #33071b;
+      border: 1px solid var(--crimson);
+      overflow: hidden;
+    }
+
+    .hp-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #ff2a55, #ff7b54);
+      transition: width 0.25s ease;
+    }
+
+    .toolbar {
+      background: var(--panel-alt);
+      border: 2px solid var(--lime);
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    button {
+      background: var(--bg-navy);
+      color: var(--white);
+      border: 1px solid var(--lime);
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--lime);
+      color: #000;
+    }
+
+    button.active {
+      background: var(--lime);
+      color: #000;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: var(--lime-soft);
+    }
+
+    .battle-bar {
+      background: #030347;
+      border: 2px solid var(--lime);
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .battle-label {
+      font-size: 0.82rem;
+      font-weight: bold;
+      color: var(--lime);
+    }
+
+    .party-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .party-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 460px) {
+      .party-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-card {
+      background: #02023a;
+      border: 1px solid rgba(0, 255, 0, 0.55);
+      padding: 7px 9px;
+      font-size: 0.78rem;
+    }
+
+    .hero-card.fallen {
+      opacity: 0.5;
+      border-color: rgba(255, 77, 109, 0.55);
+    }
+
+    .hero-card-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      color: var(--lime-soft);
+      margin-bottom: 4px;
+    }
+
+    .hero-mini-bar {
+      height: 7px;
+      background: #081b2a;
+      border: 1px solid rgba(0, 255, 0, 0.4);
+      overflow: hidden;
+    }
+
+    .hero-mini-fill {
+      height: 100%;
+      background: var(--lime);
+      transition: width 0.2s ease;
+    }
+
+    .hero-card.fallen .hero-mini-fill {
+      background: var(--crimson);
+    }
+
+    .items-bar {
+      background: #030347;
+      border: 2px solid var(--amber);
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .items-label {
+      font-size: 0.82rem;
+      font-weight: bold;
+      color: var(--amber);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .board-card {
+      background: var(--panel);
+      border: 3px solid var(--lime);
+      padding: 14px;
+    }
+
+    .turn-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #02023a;
+      border: 1px solid rgba(0, 255, 0, 0.5);
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+
+    .chess-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      max-width: 520px;
+      margin: 0 auto 14px;
+      background: #000;
+      padding: 6px;
+      border: 2px solid var(--lime);
+    }
+
+    .sq {
+      aspect-ratio: 1 / 1;
+      border: 1px solid rgba(0, 255, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      user-select: none;
+      padding: 3px;
+      text-align: center;
+    }
+
+    .sq.light {
+      background: var(--light-sq);
+    }
+
+    .sq.dark {
+      background: var(--dark-sq);
+    }
+
+    .sq.selected {
+      outline: 3px solid var(--amber);
+      box-shadow: inset 0 0 12px rgba(255, 210, 76, 0.75);
+    }
+
+    .sq.valid-move {
+      box-shadow: inset 0 0 0 3px var(--lime);
+      background: rgba(0, 255, 0, 0.16);
+    }
+
+    .sq.valid-capture {
+      box-shadow: inset 0 0 0 3px var(--crimson);
+      background: rgba(255, 77, 109, 0.22);
+    }
+
+    .piece-icon {
+      font-size: 1.45rem;
+      line-height: 1.05;
+    }
+
+    .piece-hero {
+      font-size: 0.62rem;
+      font-weight: bold;
+      margin-top: 2px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .piece-hero.hero-unit {
+      color: var(--lime-soft);
+    }
+
+    .piece-hero.enemy-unit {
+      color: #ff9eb0;
+    }
+
+    .piece-hp {
+      font-size: 0.6rem;
+      font-weight: bold;
+      padding: 0 4px;
+      border-radius: 3px;
+      margin-top: 2px;
+      background: rgba(0, 0, 0, 0.65);
+      color: var(--amber);
+    }
+
+    .piece-hp.enemy-hp {
+      color: #ffb3c1;
+    }
+
+    .legend {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: #020238;
+      border: 1px solid rgba(0, 255, 0, 0.35);
+      padding: 8px 10px;
+    }
+
+    @media (max-width: 540px) {
+      .legend {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .legend strong {
+      color: var(--lime);
+    }
+
+    .side-panel {
+      background: var(--panel);
+      border: 2px solid var(--lime);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(0, 255, 0, 0.4);
+      padding-bottom: 6px;
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--lime);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .filter-row button {
+      padding: 3px 7px;
+      font-size: 0.74rem;
+    }
+
+    .dialogues-log {
+      height: 390px;
+      overflow-y: auto;
+      background: #020238;
+      border: 1px solid rgba(0, 255, 0, 0.45);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.83rem;
+    }
+
+    .dlg {
+      border-left: 3px solid var(--lime);
+      padding: 4px 7px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .dlg.boss {
+      border-left-color: var(--crimson);
+      background: rgba(255, 77, 109, 0.09);
+    }
+
+    .dlg.info {
+      border-left-color: var(--amber);
+      background: rgba(255, 210, 76, 0.09);
+    }
+
+    .dlg-who {
+      font-weight: bold;
+      font-size: 0.78rem;
+      color: var(--lime-soft);
+    }
+
+    .dlg.boss .dlg-who {
+      color: #ff9eb0;
+    }
+
+    .dlg.info .dlg-who {
+      color: var(--amber);
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 600px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--panel);
+      border: 3px solid var(--lime);
+      padding: 18px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(0, 255, 0, 0.4);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      color: var(--lime);
+      font-size: 1.12rem;
+    }
+
+    .modal-box ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .modal-box li {
+      margin-bottom: 7px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>REALM OF THE OBJECTS // CHESS DUEL [DEMO]</h1>
+        <p id="battleSubtitle">Level 1 of 4: Court Ambush vs. King Phoneryton VIII</p>
+      </div>
+      <div class="boss-box">
+        <div class="boss-top">
+          <span id="bossNameLabel">KING PHONERYTON THE 8TH</span>
+          <span id="bossHpText">90 / 90 HP</span>
+        </div>
+        <div class="hp-bar">
+          <div id="bossHpFill" class="hp-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="btn-group">
+        <button id="btnNewMatch" type="button">Restart Level</button>
+        <button id="btnNextBattle" type="button" disabled>Next Level</button>
+        <button id="btnHint" type="button">Hint</button>
+        <button id="btnRules" type="button">How to Play</button>
+      </div>
+      <div class="stats">
+        <span>Level: <strong id="statBattle">1/4</strong></span>
+        <span>Turn: <strong id="statTurn">1</strong></span>
+        <span>Captures: <strong id="statCaps">0</strong></span>
+        <span>Score: <strong id="statScore">0</strong></span>
+      </div>
+    </div>
+
+    <div class="battle-bar">
+      <span class="battle-label">PROGRESSION LEVELS (BEAT ONE TO UNLOCK NEXT):</span>
+      <div class="btn-group">
+        <button class="battle-select active" data-battle="0" type="button">1. Court Ambush</button>
+        <button class="battle-select" data-battle="1" type="button" disabled>2. Nikey, the Synfoner</button>
+        <button class="battle-select" data-battle="2" type="button" disabled>3. Zombie American Dream Island</button>
+        <button class="battle-select" data-battle="3" type="button" disabled>4. Throne Finale</button>
+      </div>
+    </div>
+
+    <div id="partyStrip" class="party-strip" aria-label="Hero Health Bars"></div>
+
+    <div class="items-bar">
+      <span class="items-label">BATTLE ITEMS:</span>
+      <div class="btn-group">
+        <button id="btnItemSalve" type="button">Slipper Salve (+15 HP)</button>
+        <button id="btnItemSpike" type="button">Traffic Cone Spike (-14 Boss HP)</button>
+        <button id="btnItemCrown" type="button">Soul Ward (+8 All HP)</button>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <main class="board-card">
+        <div class="turn-banner">
+          <span id="turnStatus"><strong>YOUR TURN</strong> — Click one of your 4 Hero pieces to move or attack.</span>
+          <span id="selectionInfo" style="color:var(--amber);font-size:0.82rem;">No piece selected</span>
+        </div>
+
+        <div id="chessGrid" class="chess-grid" role="grid" aria-label="5 by 5 Chess Battle Grid"></div>
+
+        <div class="legend">
+          <div><strong>♞ The Animated Knight (26 HP):</strong> L-jump, 12 dmg.</div>
+          <div><strong>♝ Mage-Slipper (24 HP):</strong> Diagonal slide, 10 dmg.</div>
+          <div><strong>♜ Master of the Souls (28 HP):</strong> Straight slide, 11 dmg.</div>
+          <div><strong>♛ Queen Traffic (25 HP):</strong> Straight + diagonal slide, 14 dmg + Sacrifice burst.</div>
+        </div>
+      </main>
+
+      <aside class="side-panel">
+        <div class="panel-head">
+          <h2>Dialouges</h2>
+          <button id="btnClearLog" type="button" style="padding:3px 7px;font-size:0.74rem;">Clear</button>
+        </div>
+        <div class="filter-row">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="hero" type="button">Heroes</button>
+          <button class="filter-btn" data-filter="boss" type="button">Rivals</button>
+          <button class="filter-btn" data-filter="info" type="button">Battle</button>
+        </div>
+        <div id="dialougesLog" class="dialogues-log" role="log" aria-live="polite"></div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="rulesModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="rulesTitle">How to Play — Demo Gauntlet &amp; Dialouges</h3>
+        <button id="closeRulesBtn" type="button">Close</button>
+      </div>
+      <ul>
+        <li><strong>Demo Progression:</strong> Beat each boss in order to unlock the next level:
+          <strong>1. Court Ambush</strong> &rarr; <strong>2. Nikey, the Synfoner</strong> &rarr; <strong>3. Zombie American Dream Island</strong> &rarr; <strong>4. Throne Finale</strong>. More soon!</li>
+        <li><strong>Queen's Sacrifice:</strong> When <strong>Queen Traffic</strong> falls, her sacrifice blasts the boss for +12 bonus HP damage.</li>
+        <li><strong>Battle Items:</strong> Use <strong>Slipper Salve</strong>, <strong>Traffic Cone Spike</strong>, or <strong>Soul Ward</strong> (1 use each per level).</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SIZE = 5;
+      const PIECE_META = {
+        knight: { icon: "♞", name: "The Animated Knight", dmg: 12, maxHp: 26 },
+        bishop: { icon: "♝", name: "Mage-Slipper",        dmg: 10, maxHp: 24 },
+        rook:   { icon: "♜", name: "Master of the Souls", dmg: 11, maxHp: 28 },
+        queen:  { icon: "♛", name: "Queen Traffic",       dmg: 14, maxHp: 25 },
+        guard:  { icon: "♟", name: "Royal Guard",         dmg: 8,  maxHp: 14 },
+        king:   { icon: "♚", name: "Level Boss",          dmg: 14, maxHp: 90 }
+      };
+
+      // Matches your dialouge.txt lines
+      const DIALOUGE_SCRIPT = `
+[DEMO]
+hero | Master of the Souls | This Chess Duel build is a demo—expect more chaos in the full release!
+
+[LEVEL_1_PHONERYTON]
+hero | Queen Traffic | King, i am so sorry, we need to kill you!We gotta find the golden cake!
+boss | King Phoneryton VIII | *GASP* I am not letting you guys find it!
+hero | The animated knigth | Shalom,king!
+
+[LEVEL_2_NIKEY]
+boss | Nikey, the Synfoner | You guys are never celebrating christmas again! Can your four objects stay in tune against Nikey, the Synfoner?
+hero | Mage-Slipper | But i celebrate hanukkah!
+boss | Nikey, the Synfoner | Oh...
+
+[LEVEL_3_ZOMBIE]
+boss | Zombie | uugh ugggh
+hero | Slippery | oh my godity god, what happened to you
+hero | Gify | Well,s***, we gotta kill him, hes an undead!
+hero | Traffic Ligth | There's a zombie on our wa-ay.
+
+[QUEEN_SACRIFICE]
+hero | Queen Traffic | WE ARE GETTINNG THAT GOLD CAKE!
+boss | King Phoneryton VIII | Gah! Even sacrificed, Queen Traffic stings my crown!
+
+[LEVEL_4_FINALE]
+boss | King Phoneryton VIII (Overlord) | See!I am backity back!
+hero | The Animated Knight | OH please!
+`;
+
+      function parseDialougeText(rawText) {
+        const sections = {};
+        let currentSection = "GENERAL";
+        for (const rawLine of rawText.split(/\r?\n/)) {
+          const line = rawLine.trim();
+          if (!line) continue;
+          const secMatch = line.match(/^\[([^\]]+)\]$/);
+          if (secMatch) {
+            currentSection = secMatch[1].trim();
+            if (!sections[currentSection]) sections[currentSection] = [];
+            continue;
+          }
+          const parts = line.split("|").map((s) => s.trim());
+          if (parts.length >= 3) {
+            const catRaw = parts[0].toLowerCase();
+            const cat = catRaw === "boss" ? "boss" : catRaw === "info" ? "info" : "hero";
+            const who = parts[1];
+            const msg = parts.slice(2).join(" | ");
+            if (!sections[currentSection]) sections[currentSection] = [];
+            sections[currentSection].push({ cat, who, msg });
+          }
+        }
+        return sections;
+      }
+
+      const PARSED_DIALOGUES = parseDialougeText(DIALOUGE_SCRIPT);
+
+      const BATTLES = [
+        {
+          id: 0,
+          sectionKey: "LEVEL_1_PHONERYTON",
+          buttonLabel: "1. Court Ambush",
+          title: "Level 1 of 4: Court Ambush vs. King Phoneryton VIII",
+          bossName: "KING PHONERYTON VIII",
+          bossMaxHp: 90,
+          guardName: "Royal Guard",
+          guardHp: 14,
+          guardDmg: 8,
+          guardPositions: [
+            [0, 0], [0, 1], [0, 3], [0, 4], [1, 2]
+          ],
+          kingPos: [0, 2]
+        },
+        {
+          id: 1,
+          sectionKey: "LEVEL_2_NIKEY",
+          buttonLabel: "2. Nikey, the Synfoner",
+          title: "Level 2 of 4: Harmonic Stage vs. Nikey, the Synfoner",
+          bossName: "NIKEY, THE SYNFONER",
+          bossMaxHp: 105,
+          guardName: "Synth Ward",
+          guardHp: 16,
+          guardDmg: 9,
+          guardPositions: [
+            [0, 0], [0, 1], [0, 3], [0, 4], [1, 1], [1, 3]
+          ],
+          kingPos: [0, 2]
+        },
+        {
+          id: 2,
+          sectionKey: "LEVEL_3_ZOMBIE",
+          buttonLabel: "3. Zombie American Dream Island",
+          title: "Level 3 of 4: Zombie American Dream Island",
+          bossName: "ZOMBIE AMERICAN DREAM ISLAND",
+          bossMaxHp: 115,
+          guardName: "Undead Shambler",
+          guardHp: 18,
+          guardDmg: 10,
+          guardPositions: [
+            [0, 0], [0, 1], [0, 3], [0, 4], [1, 1], [1, 3]
+          ],
+          kingPos: [0, 2]
+        },
+        {
+          id: 3,
+          sectionKey: "LEVEL_4_FINALE",
+          buttonLabel: "4. Throne Finale",
+          title: "Level 4 of 4: Throne Finale — Royal Overlord",
+          bossName: "KING PHONERYTON VIII (OVERLORD)",
+          bossMaxHp: 130,
+          guardName: "Throne Guard",
+          guardHp: 22,
+          guardDmg: 11,
+          guardPositions: [
+            [0, 0], [0, 1], [0, 3], [0, 4], [1, 0], [1, 2], [1, 4]
+          ],
+          kingPos: [0, 2]
+        }
+      ];
+
+      const HERO_ORDER = ["knight", "bishop", "rook", "queen"];
+
+      let game = {
+        battleIndex: 0,
+        unlockedMaxIndex: 0,
+        grid: [],
+        heroHp: { knight: 26, bishop: 24, rook: 28, queen: 25 },
+        items: { salve: 1, spike: 1, ward: 1 },
+        selected: null,
+        legalMoves: [],
+        turn: 1,
+        captures: 0,
+        score: 0,
+        bossHp: 90,
+        bossMaxHp: 90,
+        playerTurn: true,
+        gameOver: false,
+        battleWon: false,
+        enemyTimer: null,
+        matchId: 0,
+        logFilter: "all"
+      };
+
+      function clearPendingTimer() {
+        if (game.enemyTimer !== null) {
+          clearTimeout(game.enemyTimer);
+          game.enemyTimer = null;
+        }
+      }
+
+      function addDialogue(cat, who, msg) {
+        const log = document.getElementById("dialougesLog");
+        if (!log) return;
+        const el = document.createElement("div");
+        el.className = "dlg " + cat;
+        el.dataset.cat = cat;
+        el.innerHTML = `<div class="dlg-who">${who}</div><div>${msg}</div>`;
+        if (game.logFilter !== "all" && game.logFilter !== cat) {
+          el.style.display = "none";
+        }
+        log.appendChild(el);
+        log.scrollTop = log.scrollHeight;
+      }
+
+      function playSectionLines(sectionKey) {
+        const lines = PARSED_DIALOGUES[sectionKey] || [];
+        for (const line of lines) {
+          addDialogue(line.cat, line.who, line.msg);
+        }
+      }
+
+      function inBounds(r, c) {
+        return r >= 0 && r < SIZE && c >= 0 && c < SIZE;
+      }
+
+      function syncBossHpFromBoard() {
+        for (let r = 0; r < SIZE; r++) {
+          for (let c = 0; c < SIZE; c++) {
+            const p = game.grid[r][c];
+            if (p && p.type === "king") {
+              p.hp = game.bossHp;
+            }
+          }
+        }
+      }
+
+      function setupBattle(index = game.battleIndex, keepScore = true) {
+        clearPendingTimer();
+        game.matchId += 1;
+
+        const requested = Math.max(0, Math.min(BATTLES.length - 1, index));
+        game.battleIndex = requested <= game.unlockedMaxIndex ? requested : game.unlockedMaxIndex;
+
+        const stage = BATTLES[game.battleIndex];
+        const grid = Array.from({ length: SIZE }, () => Array(SIZE).fill(null));
+
+        for (const [gr, gc] of stage.guardPositions) {
+          grid[gr][gc] = {
+            side: "enemy",
+            type: "guard",
+            label: stage.guardName,
+            dmg: stage.guardDmg,
+            hp: stage.guardHp,
+            maxHp: stage.guardHp
+          };
+        }
+        const [kr, kc] = stage.kingPos;
+        grid[kr][kc] = {
+          side: "enemy",
+          type: "king",
+          label: stage.bossName,
+          dmg: 14,
+          hp: stage.bossMaxHp,
+          maxHp: stage.bossMaxHp
+        };
+
+        grid[4][0] = { side: "hero", type: "knight", hp: 26, maxHp: 26 };
+        grid[4][1] = { side: "hero", type: "bishop", hp: 24, maxHp: 24 };
+        grid[4][2] = { side: "hero", type: "rook",   hp: 28, maxHp: 28 };
+        grid[4][3] = { side: "hero", type: "queen",  hp: 25, maxHp: 25 };
+
+        game.grid = grid;
+        game.heroHp = { knight: 26, bishop: 24, rook: 28, queen: 25 };
+        game.items = { salve: 1, spike: 1, ward: 1 };
+        game.selected = null;
+        game.legalMoves = [];
+        game.turn = 1;
+        game.captures = 0;
+        if (!keepScore || game.battleIndex === 0) {
+          game.score = 0;
+        }
+        game.bossHp = stage.bossMaxHp;
+        game.bossMaxHp = stage.bossMaxHp;
+        game.playerTurn = true;
+        game.gameOver = false;
+        game.battleWon = false;
+
+        document.getElementById("dialougesLog").innerHTML = "";
+        if (game.battleIndex === 0) {
+          playSectionLines("DEMO");
+        }
+        playSectionLines(stage.sectionKey);
+        render();
+      }
+
+      function getMovesFor(r, c) {
+        const piece = game.grid[r][c];
+        if (!piece) return [];
+        const moves = [];
+
+        const addRay = (dr, dc) => {
+          let nr = r + dr;
+          let nc = c + dc;
+          while (inBounds(nr, nc)) {
+            const target = game.grid[nr][nc];
+            if (!target) {
+              moves.push({ r: nr, c: nc, capture: false });
+            } else {
+              if (target.side !== piece.side) {
+                moves.push({ r: nr, c: nc, capture: true });
+              }
+              break;
+            }
+            nr += dr;
+            nc += dc;
+          }
+        };
+
+        if (piece.type === "knight") {
+          const jumps = [
+            [-2, -1], [-2, 1], [-1, -2], [-1, 2],
+            [1, -2], [1, 2], [2, -1], [2, 1]
+          ];
+          for (const [dr, dc] of jumps) {
+            const nr = r + dr;
+            const nc = c + dc;
+            if (inBounds(nr, nc)) {
+              const target = game.grid[nr][nc];
+              if (!target || target.side !== piece.side) {
+                moves.push({ r: nr, c: nc, capture: Boolean(target) });
+              }
+            }
+          }
+        } else if (piece.type === "bishop") {
+          addRay(-1, -1); addRay(-1, 1); addRay(1, -1); addRay(1, 1);
+        } else if (piece.type === "rook") {
+          addRay(-1, 0); addRay(1, 0); addRay(0, -1); addRay(0, 1);
+        } else if (piece.type === "queen" || piece.type === "king") {
+          const dirs = [
+            [-1, 0], [1, 0], [0, -1], [0, 1],
+            [-1, -1], [-1, 1], [1, -1], [1, 1]
+          ];
+          for (const [dr, dc] of dirs) {
+            if (piece.type === "king") {
+              const nr = r + dr;
+              const nc = c + dc;
+              if (inBounds(nr, nc)) {
+                const target = game.grid[nr][nc];
+                if (!target || target.side !== piece.side) {
+                  moves.push({ r: nr, c: nc, capture: Boolean(target) });
+                }
+              }
+            } else {
+              addRay(dr, dc);
+            }
+          }
+        } else if (piece.type === "guard") {
+          const forwardR = r + 1;
+          if (inBounds(forwardR, c) && !game.grid[forwardR][c]) {
+            moves.push({ r: forwardR, c, capture: false });
+          }
+          for (const dc of [-1, 1]) {
+            const nc = c + dc;
+            if (inBounds(forwardR, nc)) {
+              const t = game.grid[forwardR][nc];
+              if (t && t.side === "hero") {
+                moves.push({ r: forwardR, c: nc, capture: true });
+              }
+            }
+          }
+        }
+
+        return moves;
+      }
+
+      function countLivingHeroes() {
+        return HERO_ORDER.filter((h) => game.heroHp[h] > 0).length;
+      }
+
+      function unlockNextLevelIfNeeded() {
+        if (game.battleIndex < BATTLES.length - 1) {
+          const nextIdx = game.battleIndex + 1;
+          if (nextIdx > game.unlockedMaxIndex) {
+            game.unlockedMaxIndex = nextIdx;
+            addDialogue("info", "Unlocked", `Unlocked Level ${nextIdx + 1}: ${BATTLES[nextIdx].buttonLabel.replace(/^\d+\.\s*/, "")}!`);
+          }
+        }
+      }
+
+      function checkEndState() {
+        const stage = BATTLES[game.battleIndex];
+        if (game.bossHp <= 0) {
+          game.bossHp = 0;
+          syncBossHpFromBoard();
+          game.gameOver = true;
+          game.battleWon = true;
+          game.playerTurn = false;
+          game.score += 50;
+          clearPendingTimer();
+          unlockNextLevelIfNeeded();
+
+          if (game.battleIndex < BATTLES.length - 1) {
+            addDialogue("hero", "Gify", `${stage.bossName} is down! Click Next Level to keep moving!`);
+          } else {
+            addDialogue("info", "Demo Complete", "You cleared all 4 demo levels! More soon...");
+          }
+          return true;
+        }
+        if (countLivingHeroes() === 0) {
+          game.gameOver = true;
+          game.battleWon = false;
+          game.playerTurn = false;
+          clearPendingTimer();
+          addDialogue("boss", stage.bossName, "All four heroes fell! Restart the level to try again!");
+          return true;
+        }
+        return false;
+      }
+
+      function triggerQueenSacrifice() {
+        game.bossHp = Math.max(0, game.bossHp - 12);
+        game.score += 30;
+        syncBossHpFromBoard();
+        playSectionLines("QUEEN_SACRIFICE");
+      }
+
+      function enemyTurn(activeMatchId) {
+        if (activeMatchId !== game.matchId || game.gameOver) return;
+        game.enemyTimer = null;
+
+        const enemies = [];
+        for (let r = 0; r < SIZE; r++) {
+          for (let c = 0; c < SIZE; c++) {
+            const p = game.grid[r][c];
+            if (p && p.side === "enemy") {
+              enemies.push({ r, c, piece: p, moves: getMovesFor(r, c) });
+            }
+          }
+        }
+
+        const attackMoves = [];
+        const stepMoves = [];
+        for (const e of enemies) {
+          for (const m of e.moves) {
+            if (m.capture) attackMoves.push({ from: e, move: m });
+            else stepMoves.push({ from: e, move: m });
+          }
+        }
+
+        const pool = attackMoves.length > 0 ? attackMoves : stepMoves;
+        if (pool.length > 0) {
+          const chosen = pool[Math.floor(Math.random() * pool.length)];
+          const attackerName = chosen.from.piece.label || PIECE_META[chosen.from.piece.type].name;
+          const attackerDmg = chosen.from.piece.dmg || PIECE_META[chosen.from.piece.type].dmg;
+          const target = game.grid[chosen.move.r][chosen.move.c];
+
+          if (target && target.side === "hero") {
+            const heroMeta = PIECE_META[target.type];
+            const nextHp = Math.max(0, game.heroHp[target.type] - attackerDmg);
+            game.heroHp[target.type] = nextHp;
+
+            if (nextHp === 0) {
+              game.grid[chosen.move.r][chosen.move.c] = chosen.from.piece;
+              game.grid[chosen.from.r][chosen.from.c] = null;
+              addDialogue("boss", attackerName, `${heroMeta.name} dropped to 0 HP!`);
+              if (target.type === "queen") {
+                triggerQueenSacrifice();
+              }
+            } else {
+              target.hp = nextHp;
+              addDialogue("boss", attackerName, `Hit ${heroMeta.name} for ${attackerDmg} dmg (${nextHp}/${heroMeta.maxHp} HP).`);
+            }
+          } else {
+            game.grid[chosen.move.r][chosen.move.c] = chosen.from.piece;
+            game.grid[chosen.from.r][chosen.from.c] = null;
+          }
+        }
+
+        if (!checkEndState()) {
+          game.turn += 1;
+          game.playerTurn = true;
+        }
+        render();
+      }
+
+      function performPlayerMove(fromR, fromC, move) {
+        if (game.gameOver || !game.playerTurn) return;
+        const piece = game.grid[fromR][fromC];
+        if (!piece || piece.side !== "hero") return;
+
+        const stage = BATTLES[game.battleIndex];
+        const meta = PIECE_META[piece.type];
+        const target = game.grid[move.r][move.c];
+
+        game.selected = null;
+        game.legalMoves = [];
+
+        if (target && target.side === "enemy") {
+          const targetName = target.label || PIECE_META[target.type].name;
+          const bossDmg = target.type === "king" ? meta.dmg + 4 : meta.dmg;
+          game.bossHp = Math.max(0, game.bossHp - bossDmg);
+          syncBossHpFromBoard();
+
+          if (target.type === "king") {
+            game.score += 20;
+            addDialogue("hero", meta.name, `Struck ${stage.bossName} for ${bossDmg} HP!`);
+          } else {
+            const nextEnemyHp = target.hp - meta.dmg;
+            if (nextEnemyHp <= 0) {
+              game.captures += 1;
+              game.score += 25;
+              game.grid[move.r][move.c] = piece;
+              game.grid[fromR][fromC] = null;
+              addDialogue("hero", meta.name, `Defeated ${targetName} & dealt ${bossDmg} dmg to boss!`);
+            } else {
+              target.hp = nextEnemyHp;
+              game.score += 10;
+              addDialogue("hero", meta.name, `Hit ${targetName} for ${meta.dmg} HP (${nextEnemyHp} left) & dealt ${bossDmg} to boss!`);
+            }
+          }
+        } else {
+          game.grid[move.r][move.c] = piece;
+          game.grid[fromR][fromC] = null;
+          game.score += 5;
+          addDialogue("info", "Move", `${meta.name} moved to (${move.r + 1}, ${move.c + 1}).`);
+        }
+
+        if (checkEndState()) {
+          render();
+          return;
+        }
+
+        game.playerTurn = false;
+        render();
+
+        const currentMatchId = game.matchId;
+        clearPendingTimer();
+        game.enemyTimer = setTimeout(() => enemyTurn(currentMatchId), 260);
+      }
+
+      function handleSquareClick(r, c) {
+        if (game.gameOver || !game.playerTurn) return;
+
+        if (game.selected) {
+          const match = game.legalMoves.find((m) => m.r === r && m.c === c);
+          if (match) {
+            performPlayerMove(game.selected.r, game.selected.c, match);
+            return;
+          }
+        }
+
+        const clicked = game.grid[r][c];
+        if (clicked && clicked.side === "hero") {
+          if (game.selected && game.selected.r === r && game.selected.c === c) {
+            game.selected = null;
+            game.legalMoves = [];
+          } else {
+            game.selected = { r, c };
+            game.legalMoves = getMovesFor(r, c);
+          }
+          render();
+        } else {
+          game.selected = null;
+          game.legalMoves = [];
+          render();
+        }
+      }
+
+      function healHeroOnBoard(type, amount) {
+        let healed = false;
+        for (let r = 0; r < SIZE; r++) {
+          for (let c = 0; c < SIZE; c++) {
+            const p = game.grid[r][c];
+            if (p && p.side === "hero" && p.type === type && game.heroHp[type] > 0) {
+              const next = Math.min(PIECE_META[type].maxHp, game.heroHp[type] + amount);
+              game.heroHp[type] = next;
+              p.hp = next;
+              healed = true;
+            }
+          }
+        }
+        return healed ? game.heroHp[type] : null;
+      }
+
+      function useSlipperSalve() {
+        if (game.gameOver || !game.playerTurn || game.items.salve <= 0) return;
+        let targetType = null;
+        if (game.selected) {
+          const sel = game.grid[game.selected.r][game.selected.c];
+          if (sel && sel.side === "hero" && game.heroHp[sel.type] > 0) targetType = sel.type;
+        }
+        if (!targetType) {
+          const living = HERO_ORDER.filter((h) => game.heroHp[h] > 0);
+          if (living.length === 0) return;
+          living.sort((a, b) => game.heroHp[a] - game.heroHp[b]);
+          targetType = living[0];
+        }
+        game.items.salve -= 1;
+        const hpNow = healHeroOnBoard(targetType, 15);
+        addDialogue("hero", "Mage-Slipper", `Slipper Salve healed ${PIECE_META[targetType].name} (+15 HP -> ${hpNow}/${PIECE_META[targetType].maxHp}).`);
+        render();
+      }
+
+      function useTrafficConeSpike() {
+        if (game.gameOver || !game.playerTurn || game.items.spike <= 0) return;
+        game.items.spike -= 1;
+        game.bossHp = Math.max(0, game.bossHp - 14);
+        syncBossHpFromBoard();
+        addDialogue("hero", "Queen Traffic", "Traffic Cone Spike hit the boss for 14 HP!");
+        checkEndState();
+        render();
+      }
+
+      function useSoulWard() {
+        if (game.gameOver || !game.playerTurn || game.items.ward <= 0) return;
+        game.items.ward -= 1;
+        HERO_ORDER.forEach((h) => {
+          if (game.heroHp[h] > 0) healHeroOnBoard(h, 8);
+        });
+        addDialogue("hero", "Master of the Souls", "Soul Ward restored +8 HP to every standing hero!");
+        render();
+      }
+
+      function renderPartyStrip() {
+        const strip = document.getElementById("partyStrip");
+        strip.innerHTML = "";
+        HERO_ORDER.forEach((type) => {
+          const meta = PIECE_META[type];
+          const cur = game.heroHp[type];
+          const pct = Math.max(0, Math.min(100, (cur / meta.maxHp) * 100));
+          const card = document.createElement("div");
+          card.className = "hero-card" + (cur <= 0 ? " fallen" : "");
+          card.innerHTML = `
+            <div class="hero-card-top">
+              <span>${meta.icon} ${meta.name}</span>
+              <span>${cur}/${meta.maxHp}</span>
+            </div>
+            <div class="hero-mini-bar">
+              <div class="hero-mini-fill" style="width:${pct}%;"></div>
+            </div>
+          `;
+          strip.appendChild(card);
+        });
+      }
+
+      function render() {
+        const stage = BATTLES[game.battleIndex];
+        document.getElementById("battleSubtitle").textContent = stage.title;
+        document.getElementById("bossNameLabel").textContent = stage.bossName;
+        document.getElementById("statBattle").textContent = `${game.battleIndex + 1}/${BATTLES.length}`;
+        document.getElementById("statTurn").textContent = game.turn;
+        document.getElementById("statCaps").textContent = game.captures;
+        document.getElementById("statScore").textContent = game.score;
+        document.getElementById("bossHpText").textContent = `${game.bossHp} / ${game.bossMaxHp} HP`;
+        document.getElementById("bossHpFill").style.width = `${(game.bossHp / game.bossMaxHp) * 100}%`;
+
+        document.querySelectorAll(".battle-select").forEach((btn) => {
+          const idx = Number(btn.dataset.battle);
+          const unlocked = idx <= game.unlockedMaxIndex;
+          btn.disabled = !unlocked;
+          btn.classList.toggle("active", idx === game.battleIndex);
+          btn.textContent = unlocked ? BATTLES[idx].buttonLabel : `🔒 ${BATTLES[idx].buttonLabel}`;
+        });
+
+        const nextBtn = document.getElementById("btnNextBattle");
+        nextBtn.disabled = !(game.battleWon && game.battleIndex < BATTLES.length - 1);
+
+        document.getElementById("btnItemSalve").disabled = game.gameOver || !game.playerTurn || game.items.salve <= 0;
+        document.getElementById("btnItemSpike").disabled = game.gameOver || !game.playerTurn || game.items.spike <= 0;
+        document.getElementById("btnItemCrown").disabled = game.gameOver || !game.playerTurn || game.items.ward <= 0;
+
+        renderPartyStrip();
+
+        const turnEl = document.getElementById("turnStatus");
+        if (game.gameOver) {
+          turnEl.innerHTML = game.battleWon
+            ? (game.battleIndex < BATTLES.length - 1
+              ? `<strong>LEVEL CLEARED</strong> — Click <strong>Next Level</strong> to face ${BATTLES[game.battleIndex + 1].bossName}!`
+              : `<strong>ALL DEMO LEVELS CLEARED</strong> — More soon!`)
+            : `<strong>LEVEL FAILED</strong> — Click <strong>Restart Level</strong> to try again.`;
+        } else if (game.playerTurn) {
+          turnEl.innerHTML = `<strong>YOUR TURN</strong> — Pick a hero or use a Battle Item.`;
+        } else {
+          turnEl.innerHTML = `<strong style="color:#ff9eb0;">ENEMY TURN</strong> — ${stage.bossName}'s forces are acting...`;
+        }
+
+        const selInfo = document.getElementById("selectionInfo");
+        if (game.selected && game.grid[game.selected.r] && game.grid[game.selected.r][game.selected.c]) {
+          const p = game.grid[game.selected.r][game.selected.c];
+          selInfo.textContent = `${PIECE_META[p.type].name} (${p.hp} HP)`;
+        } else {
+          selInfo.textContent = "No piece selected";
+        }
+
+        const gridEl = document.getElementById("chessGrid");
+        gridEl.innerHTML = "";
+
+        for (let r = 0; r < SIZE; r++) {
+          for (let c = 0; c < SIZE; c++) {
+            const sq = document.createElement("div");
+            sq.className = `sq ${(r + c) % 2 === 0 ? "light" : "dark"}`;
+
+            if (game.selected && game.selected.r === r && game.selected.c === c) {
+              sq.classList.add("selected");
+            }
+            const moveObj = game.legalMoves.find((m) => m.r === r && m.c === c);
+            if (moveObj) {
+              sq.classList.add(moveObj.capture ? "valid-capture" : "valid-move");
+            }
+
+            const piece = game.grid[r][c];
+            if (piece) {
+              const meta = PIECE_META[piece.type];
+              const displayName = piece.label || meta.name;
+              sq.innerHTML = `
+                <div class="piece-icon">${meta.icon}</div>
+                <div class="piece-hero ${piece.side === "hero" ? "hero-unit" : "enemy-unit"}">${displayName}</div>
+                <div class="piece-hp ${piece.side === "enemy" ? "enemy-hp" : ""}">${piece.hp} HP</div>
+              `;
+            }
+
+            sq.addEventListener("click", () => handleSquareClick(r, c));
+            gridEl.appendChild(sq);
+          }
+        }
+      }
+
+      document.getElementById("btnNewMatch").addEventListener("click", () => setupBattle(game.battleIndex, true));
+      document.getElementById("btnNextBattle").addEventListener("click", () => {
+        if (game.battleWon && game.battleIndex < BATTLES.length - 1) {
+          setupBattle(game.battleIndex + 1, true);
+        }
+      });
+
+      document.querySelectorAll(".battle-select").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetIdx = Number(btn.dataset.battle);
+          if (targetIdx <= game.unlockedMaxIndex) {
+            setupBattle(targetIdx, true);
+          }
+        });
+      });
+
+      document.getElementById("btnItemSalve").addEventListener("click", useSlipperSalve);
+      document.getElementById("btnItemSpike").addEventListener("click", useTrafficConeSpike);
+      document.getElementById("btnItemCrown").addEventListener("click", useSoulWard);
+
+      document.getElementById("btnHint").addEventListener("click", () => {
+        if (!game.playerTurn || game.gameOver) return;
+        for (let r = 0; r < SIZE; r++) {
+          for (let c = 0; c < SIZE; c++) {
+            const p = game.grid[r][c];
+            if (p && p.side === "hero") {
+              const moves = getMovesFor(r, c);
+              const cap = moves.find((m) => m.capture);
+              if (cap) {
+                game.selected = { r, c };
+                game.legalMoves = moves;
+                addDialogue("info", "Hint", `${PIECE_META[p.type].name} can strike at (${cap.r + 1}, ${cap.c + 1})!`);
+                render();
+                return;
+              }
+            }
+          }
+        }
+        addDialogue("info", "Hint", "Select a hero or trigger a Battle Item to press the attack.");
+      });
+
+      const rulesModal = document.getElementById("rulesModal");
+      document.getElementById("btnRules").addEventListener("click", () => rulesModal.classList.add("open"));
+      document.getElementById("closeRulesBtn").addEventListener("click", () => rulesModal.classList.remove("open"));
+      rulesModal.addEventListener("click", (e) => {
+        if (e.target === rulesModal) rulesModal.classList.remove("open");
+      });
+
+      document.getElementById("btnClearLog").addEventListener("click", () => {
+        document.getElementById("dialougesLog").innerHTML = "";
+      });
+
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          game.logFilter = btn.dataset.filter;
+          document.querySelectorAll(".dlg").forEach((el) => {
+            el.style.display =
+              game.logFilter === "all" || el.dataset.cat === game.logFilter ? "" : "none";
+          });
+        });
+      });
+
+      setupBattle(0, false);
+    })();
+  </script>
+</body>
+</html>
