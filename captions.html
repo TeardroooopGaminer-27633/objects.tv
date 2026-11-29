@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Objects.tv - Captions (7a)</title>
+  <style>
+    body {
+      font-family: "Courier New", Courier, monospace;
+      background-color: #ffffff;
+      color: #000000;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 850px;
+    }
+
+    .box {
+      border: 2px solid #000000;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 28px;
+      letter-spacing: 2px;
+      margin: 0 0 10px 0;
+    }
+
+    h2 {
+      font-size: 20px;
+      letter-spacing: 3px;
+      margin: 0 0 16px 0;
+    }
+
+    .nav {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .nav a {
+      color: #000000;
+      text-decoration: underline;
+      margin: 0 10px;
+    }
+
+    .caption-card {
+      border: 2px solid #000000;
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-align: left;
+      scroll-margin-top: 20px;
+    }
+
+    .caption-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .caption-header strong {
+      font-size: 16px;
+      display: block;
+    }
+
+    .caption-header span {
+      font-size: 13px;
+      color: #333333;
+    }
+
+    .caption-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .caption-actions button,
+    .caption-actions select {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+      font-weight: bold;
+      padding: 6px 12px;
+      border: 2px solid #000000;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #000000;
+      cursor: pointer;
+    }
+
+    .caption-actions button:hover {
+      background: #000000;
+      color: #ffffff;
+    }
+
+    .caption-preview {
+      border: 2px solid #000000;
+      border-radius: 8px;
+      padding: 12px;
+      background: #ffffff;
+      color: #000000;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 12px;
+      max-height: 260px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      margin: 0;
+    }
+
+    .status-note {
+      font-size: 13px;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="box">
+      <h1>OBJECTS.TV — CAPTIONS</h1>
+      <div class="nav">
+        <a href="index.html">Main Page</a> |
+        <a href="watch.html">Watch</a> |
+        <a href="captions.html">Captions</a> |
+        <a href="whats-objects.html">What's Objects?</a>
+      </div>
+    </div>
+
+    <!-- 7A CAPTIONS ONLY -->
+    <div class="box">
+      <h2>EPISODE 7A CAPTIONS</h2>
+      <div id="7a" class="caption-card" data-slug="objects-7a-ptbr">
+        <div class="caption-header">
+          <div>
+            <strong>Objects 7a: Random Kid 🇧🇷</strong>
+            <span>Season 1 • Episode 7 part 1 • PT-BR Dub Available</span>
+          </div>
+          <div class="caption-actions">
+            <select id="format-7a" onchange="updatePreview()">
+              <option value="srt">.SRT</option>
+              <option value="vtt">.VTT</option>
+            </select>
+            <button onclick="downloadCaption()">Download</button>
+            <button onclick="copyCaption()">Copy</button>
+          </div>
+        </div>
+        <pre id="preview-7a" class="caption-preview"></pre>
+        <div id="status-7a" class="status-note"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const cues7a = [
+      ["00:00:20.880", "00:00:35.520", "AGH!What?"],
+      ["00:01:26.371", "00:01:38.251", "Well, congratulations final 3!You guys are....the final 3, so, you guys get...APPLE PIE!!!!!"],
+      ["00:01:38.251", "00:01:43.616", "Ugh!They get EVERYTHING but, we get nothing to eat!"],
+      ["00:01:43.616", "00:01:49.080", "Uhh, you guys can get this........grass!"],
+      ["00:01:52.880", "00:01:54.480", "Okay!!"],
+      ["00:01:54.480", "00:01:58.442", "Ah!Objects is going too good-"],
+      ["00:01:58.442", "00:02:00.840", "HOLD ON A SECOND!!!"],
+      ["00:02:00.840", "00:02:05.672", "UUUUGH!Who keeps interrupting my wonderful voice?"],
+      ["00:02:05.672", "00:02:09.970", "Good day you sir, we heard you show, Objects,"],
+      ["00:02:09.970", "00:02:15.640", "Commercial television and radio is supported by advertising. Subscription outlets, including cable and satellite television and satellite radio, have the additional revenue stream of subscriber fees (broadcast stations in some areas may also have retransmission consent privileges, but this is not universal; Canada, for instance, does not allow it); television and radio networks can also collect affiliate fees from the stations in their network for the privilege of carrying network programs.[1][2] Viewing figures are collected by audience measurement ratings agencies (such as Nielsen in the United States), and the programs with the highest viewing figures command a higher advertising fee for the network. As such, shows with a low viewership are generally not as profitable. For most United States networks, the number of viewers within the 18–49 age range is more important than the total number of viewers.[3][4] According to Advertising Age, during the 2007–08 season, Grey's Anatomy was able to charge $419,000 per television commercial, compared to only $248,000 for a commercial during CSI, despite CSI having almost five million more viewers on average.[5] Due to its strength in young demographics, Friends was able to charge almost three times as much for a commercial as Murder, She Wrote, even though the two television series had similar total viewer numbers during the seasons they were on the air together.[3]\n\nWhether the show is produced by the network or an outside company can also factor into a show's future; networks, especially in the 21st century, tend to prefer shows that are produced in-house, as they can take advantage of vertical integration and, in addition to making money from the first run of the show on the network, continue to profit from syndicating the reruns.[6] A television series that attempts to tell a long, overarching story can be canceled even before it resolves all story arcs and broadcasts a"],
+      ["00:02:23.987", "00:02:28.080", "Well, maybe I could go calm down a bit then."],
+      ["00:02:28.080", "00:02:36.640", "What? That was weird.\nMaybe someone in the past. It"],
+      ["00:02:36.640", "00:02:41.720", "was that tree there. We need\nto find out, qui-"],
+      ["00:02:43.028", "00:02:44.336", "This is seriously getting out of control..."],
+      ["00:03:02.160", "00:03:09.440", "Oh, wait. Where are we now? I\nthink we are non existent. So,"],
+      ["00:03:09.440", "00:03:18.640", "we are in this void now. Traffic light.\nI got a question for you. What is it?"],
+      ["00:03:18.640", "00:03:29.257", "What do you think of Gify? What!I am not anwsering that!\nYou like him? Shut up!I don't like Gify."],
+      ["00:03:29.257", "00:03:33.000", "FLASHING LIGHTS"],
+      ["00:03:33.080", "00:03:38.720", "Traffic Light!Please wake the hell up. Oh my god.\nWhat's happening? It's worse than I"],
+      ["00:03:38.720", "00:03:43.475", "thought. I don't know. Something got really worse."],
+      ["00:03:48.780", "00:03:52.532", "[Taco hyper-ventilating]"],
+      ["00:03:57.200", "00:04:02.213", "What is happening? The World is ending!We gotta go!"],
+      ["00:04:11.280", "00:04:17.920", "Oh my god, it's him."],
+      ["00:04:17.920", "00:04:24.565", "I found you,you left me on that spaceship for 1 year!\nYou murdered every single phone on Phone Shop!"],
+      ["00:04:26.339", "00:04:33.760", "You're in the final three. I'm so proud of you.\nUh, how about the other eliminated ones,"],
+      ["00:04:33.760", "00:04:42.240", "guys? We got to run Phonery found a old\nguy that he met that killed everyone. Now"],
+      ["00:04:42.240", "00:04:48.790", "he's going to kill all of us. May God save us\nall. Means something. Do you know about it?"],
+      ["00:04:48.790", "00:04:49.463", "[GETS THUNDERED]"],
+      ["00:04:51.526", "00:04:53.526", "Vinly is voice acted by GonzaTV"]
+    ];
+
+    function buildCaptions(ext) {
+      if (ext === "vtt") {
+        const lines = ["WEBVTT", ""];
+        cues7a.forEach(([start, end, text], idx) => {
+          lines.push(String(idx + 1));
+          lines.push(`${start} --> ${end}`);
+          lines.push(text);
+          lines.push("");
+        });
+        return lines.join("\n").trim();
+      }
+
+      const lines = [];
+      cues7a.forEach(([start, end, text], idx) => {
+        const srtStart = start.replace(".", ",");
+        const srtEnd = end.replace(".", ",");
+        lines.push(String(idx + 1));
+        lines.push(`${srtStart} --> ${srtEnd}`);
+        lines.push(text);
+        lines.push("");
+      });
+      return lines.join("\n").trim();
+    }
+
+    function updatePreview() {
+      const ext = document.getElementById("format-7a").value;
+      document.getElementById("preview-7a").textContent = buildCaptions(ext);
+    }
+
+    function downloadCaption() {
+      const ext = document.getElementById("format-7a").value;
+      const slug = document.getElementById("7a").dataset.slug || "objects-7a-ptbr";
+      const content = buildCaptions(ext);
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${slug}.${ext}`;
+      a.click();
+      URL.revokeObjectURL(url);
+      document.getElementById("status-7a").textContent = `Downloaded ${slug}.${ext}`;
+    }
+
+    function copyCaption() {
+      const ext = document.getElementById("format-7a").value;
+      const content = buildCaptions(ext);
+      navigator.clipboard.writeText(content).then(() => {
+        document.getElementById("status-7a").textContent = `Copied as .${ext}`;
+      });
+    }
+
+    updatePreview();
+  </script>
+</body>
+</html>
