@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Objects Episode 7: Part 1 Countdown</title>
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #000000;
+      font-family: Arial, Helvetica, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .top-nav {
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+
+    .top-nav a {
+      color: #0000EE;
+      text-decoration: underline;
+      margin: 0 8px;
+    }
+
+    .status-header {
+      font-size: 32px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin: 8px 0 6px 0;
+    }
+
+    .watch-link {
+      display: inline-block;
+      font-size: 16px;
+      color: #0000EE;
+      margin-bottom: 16px;
+    }
+
+    .countdown-box {
+      background-color: #FFFF00;
+      border: 3px solid #000000;
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 24px 20px 20px 20px;
+      box-sizing: border-box;
+    }
+
+    .box-title {
+      font-size: 28px;
+      font-weight: bold;
+      margin: 0 0 8px 0;
+    }
+
+    .box-subtitle {
+      font-size: 15px;
+      margin: 0 0 22px 0;
+    }
+
+    .unit-row {
+      font-size: 34px;
+      font-weight: bold;
+      line-height: 1.45;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pie-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #000000;
+      display: inline-block;
+      background: conic-gradient(#FFA6C9 0deg, #000000 0deg);
+      flex-shrink: 0;
+    }
+
+    .handle-link {
+      display: inline-block;
+      margin-top: 18px;
+      font-size: 16px;
+      color: #0000EE;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-nav">
+    <a href="main.html">&larr; Back to main.html</a> |
+    <a href="index.html">index.html</a>
+  </div>
+
+  <div id="status-header" class="status-header">
+    &searr; COUNTDOWN TO OBJECTS 7: PART 1 &swarr;
+  </div>
+
+  <a id="watch-link" class="watch-link" href="watch.html">Go to Watch Page</a>
+
+  <div class="countdown-box">
+    <div id="box-title" class="box-title">RELEASE IN:</div>
+    <div id="box-subtitle" class="box-subtitle">
+      Releases Saturday, 28 November 2026 at 21:59 (-03:00)
+    </div>
+
+    <div class="unit-row">
+      <span id="val-days">0 DAYS</span>
+      <span id="pie-days" class="pie-circle"></span>
+    </div>
+
+    <div class="unit-row">
+      <span id="val-hours">1 HOURS</span>
+      <span id="pie-hours" class="pie-circle"></span>
+    </div>
+
+    <div class="unit-row">
+      <span id="val-minutes">0 MINUTES</span>
+      <span id="pie-minutes" class="pie-circle"></span>
+    </div>
+
+    <div class="unit-row">
+      <span id="val-seconds">0 SECONDS</span>
+      <span id="pie-seconds" class="pie-circle"></span>
+    </div>
+
+    <div class="unit-row">
+      <span id="val-ms">0 MILLISECONDS</span>
+      <span id="pie-ms" class="pie-circle"></span>
+    </div>
+
+    <a class="handle-link" href="https://youtube.com/@teardropgaming2763" target="_blank">@teardropgaming2763</a>
+  </div>
+
+  <script>
+    (function () {
+      // 1 hour from 20:59 (-03:00) -> 21:59 (-03:00)
+      const targetTime = new Date("2026-11-28T21:59:00-03:00").getTime();
+
+      const statusHeader = document.getElementById("status-header");
+      const watchLink = document.getElementById("watch-link");
+      const boxTitle = document.getElementById("box-title");
+
+      const valDays = document.getElementById("val-days");
+      const valHours = document.getElementById("val-hours");
+      const valMinutes = document.getElementById("val-minutes");
+      const valSeconds = document.getElementById("val-seconds");
+      const valMs = document.getElementById("val-ms");
+
+      const pieDays = document.getElementById("pie-days");
+      const pieHours = document.getElementById("pie-hours");
+      const pieMinutes = document.getElementById("pie-minutes");
+      const pieSeconds = document.getElementById("pie-seconds");
+      const pieMs = document.getElementById("pie-ms");
+
+      function setPie(el, fraction) {
+        const clamped = Math.max(0, Math.min(1, fraction));
+        const deg = clamped * 360;
+        el.style.background = `conic-gradient(#FFA6C9 ${deg}deg, #000000 ${deg}deg)`;
+      }
+
+      function update() {
+        const now = Date.now();
+        const diff = targetTime - now;
+        const isPast = diff < 0;
+        const absDiff = Math.abs(diff);
+        const sign = isPast ? "-" : "";
+
+        if (isPast) {
+          statusHeader.innerHTML = "&searr; THE EPISODE IS OUT &swarr;";
+          boxTitle.textContent = "OBJECTS 7: PART 1 IS OUT!";
+          watchLink.textContent = "Watch it on YouTube / Watch Page";
+        }
+
+        const days = Math.floor(absDiff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((absDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((absDiff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((absDiff % (1000 * 60)) / 1000);
+        const ms = Math.floor(absDiff % 1000);
+
+        valDays.textContent = `${sign}${days} DAYS`;
+        valHours.textContent = `${sign}${hours} HOURS`;
+        valMinutes.textContent = `${sign}${minutes} MINUTES`;
+        valSeconds.textContent = `${sign}${seconds} SECONDS`;
+        valMs.textContent = `${sign}${ms} MILLISECONDS`;
+
+        // Update pie circle fills proportionally
+        setPie(pieDays, (hours / 24));
+        setPie(pieHours, (hours / 24));
+        setPie(pieMinutes, (minutes / 60));
+        setPie(pieSeconds, (seconds / 60));
+        setPie(pieMs, (ms / 1000));
+
+        requestAnimationFrame(update);
+      }
+
+      requestAnimationFrame(update);
+    })();
+  </script>
+</body>
+</html>
