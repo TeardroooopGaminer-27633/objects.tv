@@ -105,6 +105,11 @@
       border-color: #d97706;
     }
 
+    .season-btn[data-filter="deleted"].active {
+      background-color: #7c3aed;
+      border-color: #7c3aed;
+    }
+
     .watch-cta-bar {
       display: flex;
       justify-content: center;
@@ -175,6 +180,10 @@
       background-color: #d97706;
     }
 
+    .badge-deleted {
+      background-color: #7c3aed;
+    }
+
     .episode-card h2 {
       margin: 0 0 10px 0;
       font-size: 24px;
@@ -218,6 +227,7 @@
       <button type="button" class="season-btn" data-filter="s3" onclick="filterSeason('s3', this)">Season 3: TDGAP</button>
       <button type="button" class="season-btn" data-filter="shorts" onclick="filterSeason('shorts', this)">Shorts</button>
       <button type="button" class="season-btn" data-filter="specials" onclick="filterSeason('specials', this)">Specials</button>
+      <button type="button" class="season-btn" data-filter="deleted" onclick="filterSeason('deleted', this)">Deleted scenes</button>
       <button type="button" class="season-btn" data-filter="all" onclick="filterSeason('all', this)">All</button>
     </div>
 
@@ -349,6 +359,25 @@
         <span class="season-badge badge-specials">Special</span>
         <h2>Objects 1th aniversary! + Big annoucement</h2>
         <p>1-year anniversary announcement teasing the May 2 episode and Objects Big Birthday Blowout (March 27, 2026).</p>
+      </article>
+
+      <!-- DELETED SCENES -->
+      <article class="episode-card" data-season="deleted">
+        <span class="season-badge badge-deleted">Deleted Scene</span>
+        <h2>Objects 7 (v5) Deleted Scene</h2>
+        <p>Scene close to the ending of the 5th version of Objects 7, made august and september</p>
+      </article>
+
+      <article class="episode-card" data-season="deleted">
+        <span class="season-badge badge-deleted">Deleted Scene</span>
+        <h2>Objects 4a Old script 1</h2>
+        <p>An old script made for 4a (January 22, 2026).</p>
+      </article>
+
+      <article class="episode-card" data-season="deleted">
+        <span class="season-badge badge-deleted">Deleted Scene</span>
+        <h2>Objects 4a Old Script 2</h2>
+        <p>Early draft/script for Objects 4a (January 22, 2026).</p>
       </article>
     </div>
   </main>
