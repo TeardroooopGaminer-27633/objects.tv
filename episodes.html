@@ -95,6 +95,16 @@
       border-color: #0b63ce;
     }
 
+    .season-btn[data-filter="shorts"].active {
+      background-color: #16a34a;
+      border-color: #16a34a;
+    }
+
+    .season-btn[data-filter="specials"].active {
+      background-color: #d97706;
+      border-color: #d97706;
+    }
+
     .watch-cta-bar {
       display: flex;
       justify-content: center;
@@ -157,6 +167,14 @@
       margin-bottom: 12px;
     }
 
+    .badge-shorts {
+      background-color: #16a34a;
+    }
+
+    .badge-specials {
+      background-color: #d97706;
+    }
+
     .episode-card h2 {
       margin: 0 0 10px 0;
       font-size: 24px;
@@ -178,7 +196,7 @@
 </head>
 <body>
 
-    <nav class="nav-bar">
+  <nav class="nav-bar">
     <a href="index.html" class="custom-btn">Main page</a>
     <a href="games.html" class="custom-btn">Games</a>
     <a href="episodes.html" class="custom-btn">Episodes</a>
@@ -195,10 +213,12 @@
 
   <main class="episodes-container">
     <div class="season-filter-bar">
-      <button type="button" class="season-btn active" onclick="filterSeason('s1', this)">Season 1</button>
-      <button type="button" class="season-btn" onclick="filterSeason('s2', this)">Season 2:Objects Revolution</button>
-      <button type="button" class="season-btn" onclick="filterSeason('s3', this)">Season 3: TDGAP</button>
-      <button type="button" class="season-btn" onclick="filterSeason('all', this)">All Seasons</button>
+      <button type="button" class="season-btn active" data-filter="s1" onclick="filterSeason('s1', this)">Season 1</button>
+      <button type="button" class="season-btn" data-filter="s2" onclick="filterSeason('s2', this)">Season 2: Objects Revolution</button>
+      <button type="button" class="season-btn" data-filter="s3" onclick="filterSeason('s3', this)">Season 3: TDGAP</button>
+      <button type="button" class="season-btn" data-filter="shorts" onclick="filterSeason('shorts', this)">Shorts</button>
+      <button type="button" class="season-btn" data-filter="specials" onclick="filterSeason('specials', this)">Specials</button>
+      <button type="button" class="season-btn" data-filter="all" onclick="filterSeason('all', this)">All</button>
     </div>
 
     <div class="watch-cta-bar">
@@ -251,7 +271,7 @@
 
       <article class="episode-card" data-season="s1">
         <span class="season-badge">Season 1</span>
-        <h2>Objects 6:I Not-so Talented</h2>
+        <h2>Objects 6: I Not-so Talented</h2>
         <p>Season 1 episode 6.</p>
       </article>
 
@@ -263,14 +283,14 @@
 
       <!-- SEASON 2 -->
       <article class="episode-card" data-season="s2">
-        <span class="season-badge">Season 2:Objects Revolution</span>
+        <span class="season-badge">Season 2: Objects Revolution</span>
         <h2>Objects Revolution 1: Silence!</h2>
         <p>Season 2 (Objects Revolution) episode 1.</p>
       </article>
 
       <article class="episode-card" data-season="s2">
-        <span class="season-badge">Season 2:Objects Revolution</span>
-        <h2>Objects Revolution 2:Find the leafs</h2>
+        <span class="season-badge">Season 2: Objects Revolution</span>
+        <h2>Objects Revolution 2: Find the leafs</h2>
         <p>Season 2 (Objects Revolution) episode 2.</p>
       </article>
 
@@ -285,6 +305,50 @@
         <span class="season-badge">Season 3: TDGAP</span>
         <h2>TDGAP 2a: SOC = Save our contestants</h2>
         <p>1st Anniversary Special (May 2, 2026).</p>
+      </article>
+
+      <!-- SHORTS -->
+      <article class="episode-card" data-season="shorts">
+        <span class="season-badge badge-shorts">Short</span>
+        <h2>Objects Shorts:Chat</h2>
+        <p>IT's not FREE #robloxmoderation</p>
+      </article>
+
+      <article class="episode-card" data-season="shorts">
+        <span class="season-badge badge-shorts">Short</span>
+        <h2>Objects Shorts:Western Object</h2>
+        <p>Music by @vivintinn</p>
+      </article>
+
+      <article class="episode-card" data-season="shorts">
+        <span class="season-badge badge-shorts">Short</span>
+        <h2>Objects Song - Teardrøp Gaming OSC</h2>
+        <p>Objects song short (November 5, 2025).</p>
+      </article>
+
+      <article class="episode-card" data-season="shorts">
+        <span class="season-badge badge-shorts">Short</span>
+        <h2>《Somebody's wacthing me 》Objects animation</h2>
+        <p>Objects animation short set to "Somebody's Watching Me" by Rockwell, made in 1 hour (July 21, 2026).</p>
+      </article>
+
+      <!-- SPECIALS -->
+      <article class="episode-card" data-season="specials">
+        <span class="season-badge badge-specials">Special</span>
+        <h2>Thanks for 60 subscribers (ft.Annoucer)</h2>
+        <p>60-subscriber milestone special featuring Announcer (July 18, 2025).</p>
+      </article>
+
+      <article class="episode-card" data-season="specials">
+        <span class="season-badge badge-specials">Special</span>
+        <h2>THANKS FOR 170 SUBS</h2>
+        <p>170-subscriber special announcing the official Objects game and Objects Camp (February 15, 2026).</p>
+      </article>
+
+      <article class="episode-card" data-season="specials">
+        <span class="season-badge badge-specials">Special</span>
+        <h2>Objects 1th aniversary! + Big annoucement</h2>
+        <p>1-year anniversary announcement teasing the May 2 episode and Objects Big Birthday Blowout (March 27, 2026).</p>
       </article>
     </div>
   </main>
