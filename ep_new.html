@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Objects Episode 7: Part 1 Countdown</title>
+  <title>Objects Episode 7b Countdown</title>
   <style>
     body {
       background-color: #FFFFFF;
@@ -13,12 +13,12 @@
       padding: 20px;
     }
 
-    .top-nav {
+    .nav-bar {
       margin-bottom: 14px;
       font-size: 14px;
     }
 
-    .top-nav a {
+    .nav-bar a {
       color: #0000EE;
       text-decoration: underline;
       margin: 0 8px;
@@ -78,6 +78,24 @@
       flex-shrink: 0;
     }
 
+    .released-screen {
+      display: none;
+      padding: 24px 0 30px 0;
+    }
+
+    .released-title {
+      font-size: 64px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      line-height: 1.05;
+      margin: 0 0 8px 0;
+    }
+
+    .released-sub {
+      font-size: 15px;
+      margin: 0;
+    }
+
     .handle-link {
       display: inline-block;
       margin-top: 18px;
@@ -98,40 +116,47 @@
   </nav>
 
   <div id="status-header" class="status-header">
-    &searr; COUNTDOWN TO OBJECTS 7: PART 1 &swarr;
+    &searr; COUNTDOWN TO OBJECTS 7B &swarr;
   </div>
 
   <a id="watch-link" class="watch-link" href="watch.html">Go to Watch Page</a>
 
   <div class="countdown-box">
-    <div id="box-title" class="box-title">RELEASE IN:</div>
+    <div id="box-title" class="box-title">OBJECTS 7B</div>
     <div id="box-subtitle" class="box-subtitle">
-      Releases Saturday, 28 November 2026 at 21:59 (-03:00)
+      Releases Saturday, 12 December 2026 at 00:00 (-03:00)
     </div>
 
-    <div class="unit-row">
-      <span id="val-days">0 DAYS</span>
-      <span id="pie-days" class="pie-circle"></span>
+    <div id="countdown-units">
+      <div class="unit-row">
+        <span id="val-days">0 DAYS</span>
+        <span id="pie-days" class="pie-circle"></span>
+      </div>
+
+      <div class="unit-row">
+        <span id="val-hours">0 HOURS</span>
+        <span id="pie-hours" class="pie-circle"></span>
+      </div>
+
+      <div class="unit-row">
+        <span id="val-minutes">0 MINUTES</span>
+        <span id="pie-minutes" class="pie-circle"></span>
+      </div>
+
+      <div class="unit-row">
+        <span id="val-seconds">0 SECONDS</span>
+        <span id="pie-seconds" class="pie-circle"></span>
+      </div>
+
+      <div class="unit-row">
+        <span id="val-ms">0 MILLISECONDS</span>
+        <span id="pie-ms" class="pie-circle"></span>
+      </div>
     </div>
 
-    <div class="unit-row">
-      <span id="val-hours">1 HOURS</span>
-      <span id="pie-hours" class="pie-circle"></span>
-    </div>
-
-    <div class="unit-row">
-      <span id="val-minutes">0 MINUTES</span>
-      <span id="pie-minutes" class="pie-circle"></span>
-    </div>
-
-    <div class="unit-row">
-      <span id="val-seconds">0 SECONDS</span>
-      <span id="pie-seconds" class="pie-circle"></span>
-    </div>
-
-    <div class="unit-row">
-      <span id="val-ms">0 MILLISECONDS</span>
-      <span id="pie-ms" class="pie-circle"></span>
+    <div id="released-screen" class="released-screen">
+      <div class="released-title">RELEASED!</div>
+      <div class="released-sub">Out Now! &#127881;</div>
     </div>
 
     <a class="handle-link" href="https://youtube.com/@teardropgaming2763" target="_blank">@teardropgaming2763</a>
@@ -139,12 +164,14 @@
 
   <script>
     (function () {
-      // 1 hour from 20:59 (-03:00) -> 21:59 (-03:00)
-      const targetTime = new Date("2026-11-28T21:59:00-03:00").getTime();
+      // Midnight at the start of December 12, 2026 (-03:00)
+      const targetTime = new Date("2026-12-12T00:00:00-03:00").getTime();
 
       const statusHeader = document.getElementById("status-header");
       const watchLink = document.getElementById("watch-link");
       const boxTitle = document.getElementById("box-title");
+      const countdownUnits = document.getElementById("countdown-units");
+      const releasedScreen = document.getElementById("released-screen");
 
       const valDays = document.getElementById("val-days");
       const valHours = document.getElementById("val-hours");
@@ -167,34 +194,39 @@
       function update() {
         const now = Date.now();
         const diff = targetTime - now;
-        const isPast = diff < 0;
-        const absDiff = Math.abs(diff);
-        const sign = isPast ? "-" : "";
 
-        if (isPast) {
+        // Days goes negative as soon as current time passes targetTime
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+        if (days < 0) {
           statusHeader.innerHTML = "&searr; THE EPISODE IS OUT &swarr;";
-          boxTitle.textContent = "OBJECTS 7: PART 1 IS OUT!";
+          boxTitle.textContent = "OBJECTS 7B IS OUT!";
           watchLink.textContent = "Watch it on YouTube / Watch Page";
+          countdownUnits.style.display = "none";
+          releasedScreen.style.display = "block";
+          requestAnimationFrame(update);
+          return;
         }
 
-        const days = Math.floor(absDiff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((absDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const minutes = Math.floor((absDiff % (1000 * 60 * 60)) / (1000 * 60));
-        const seconds = Math.floor((absDiff % (1000 * 60)) / 1000);
-        const ms = Math.floor(absDiff % 1000);
+        countdownUnits.style.display = "block";
+        releasedScreen.style.display = "none";
 
-        valDays.textContent = `${sign}${days} DAYS`;
-        valHours.textContent = `${sign}${hours} HOURS`;
-        valMinutes.textContent = `${sign}${minutes} MINUTES`;
-        valSeconds.textContent = `${sign}${seconds} SECONDS`;
-        valMs.textContent = `${sign}${ms} MILLISECONDS`;
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+        const ms = Math.floor(diff % 1000);
 
-        // Update pie circle fills proportionally
-        setPie(pieDays, (hours / 24));
-        setPie(pieHours, (hours / 24));
-        setPie(pieMinutes, (minutes / 60));
-        setPie(pieSeconds, (seconds / 60));
-        setPie(pieMs, (ms / 1000));
+        valDays.textContent = `${days} DAYS`;
+        valHours.textContent = `${hours} HOURS`;
+        valMinutes.textContent = `${minutes} MINUTES`;
+        valSeconds.textContent = `${seconds} SECONDS`;
+        valMs.textContent = `${ms} MILLISECONDS`;
+
+        setPie(pieDays, Math.min(1, days / 30));
+        setPie(pieHours, hours / 24);
+        setPie(pieMinutes, minutes / 60);
+        setPie(pieSeconds, seconds / 60);
+        setPie(pieMs, ms / 1000);
 
         requestAnimationFrame(update);
       }
