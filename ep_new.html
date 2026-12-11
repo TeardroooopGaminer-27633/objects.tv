@@ -124,12 +124,12 @@
   <div class="countdown-box">
     <div id="box-title" class="box-title">OBJECTS 7B</div>
     <div id="box-subtitle" class="box-subtitle">
-      Releases Saturday, 12 December 2026 at 00:00 (-03:00)
+      Releases Saturday, 12 December 2026 at 10:00 (-03:00)
     </div>
 
     <div id="countdown-units">
       <div class="unit-row">
-        <span id="val-days">0 DAYS</span>
+        <span id="val-days">2 DAYS</span>
         <span id="pie-days" class="pie-circle"></span>
       </div>
 
@@ -164,8 +164,9 @@
 
   <script>
     (function () {
-      // Midnight at the start of December 12, 2026 (-03:00)
-      const targetTime = new Date("2026-12-12T00:00:00-03:00").getTime();
+      // Saturday, 12 December 2026 at 10:00 AM (-03:00)
+      const targetTime = new Date("2026-12-12T10:00:00-03:00").getTime();
+      const dayMs = 1000 * 60 * 60 * 24;
 
       const statusHeader = document.getElementById("status-header");
       const watchLink = document.getElementById("watch-link");
@@ -195,10 +196,10 @@
         const now = Date.now();
         const diff = targetTime - now;
 
-        // Days goes negative as soon as current time passes targetTime
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        // Goes negative once past targetTime
+        const rawDays = Math.floor(diff / dayMs);
 
-        if (days < 0) {
+        if (rawDays < 0) {
           statusHeader.innerHTML = "&searr; THE EPISODE IS OUT &swarr;";
           boxTitle.textContent = "OBJECTS 7B IS OUT!";
           watchLink.textContent = "Watch it on YouTube / Watch Page";
@@ -211,18 +212,19 @@
         countdownUnits.style.display = "block";
         releasedScreen.style.display = "none";
 
-        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const displayDays = Math.ceil(diff / dayMs);
+        const hours = Math.floor((diff % dayMs) / (1000 * 60 * 60));
         const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
         const seconds = Math.floor((diff % (1000 * 60)) / 1000);
         const ms = Math.floor(diff % 1000);
 
-        valDays.textContent = `${days} DAYS`;
+        valDays.textContent = `${displayDays} DAYS`;
         valHours.textContent = `${hours} HOURS`;
         valMinutes.textContent = `${minutes} MINUTES`;
         valSeconds.textContent = `${seconds} SECONDS`;
         valMs.textContent = `${ms} MILLISECONDS`;
 
-        setPie(pieDays, Math.min(1, days / 30));
+        setPie(pieDays, Math.min(1, displayDays / 30));
         setPie(pieHours, hours / 24);
         setPie(pieMinutes, minutes / 60);
         setPie(pieSeconds, seconds / 60);
