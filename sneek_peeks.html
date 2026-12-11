@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>OBJECTS.TV - SNEAK PEEKS</title>
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #000000;
+      font-family: Arial, Helvetica, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 20px 10px;
+    }
+
+    .page-frame {
+      max-width: 580px;
+      margin: 0 auto;
+      border: 2px solid #000000;
+      padding: 16px 20px 24px 20px;
+      box-sizing: border-box;
+      background-color: #FFFFFF;
+    }
+
+    .site-title {
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin: 0 0 4px 0;
+      text-transform: uppercase;
+    }
+
+    .site-sub {
+      font-size: 13px;
+      margin: 0 0 10px 0;
+    }
+
+    .nav-bar {
+      font-size: 12px;
+      margin-bottom: 16px;
+    }
+
+    .nav-bar a {
+      color: #0000EE;
+      text-decoration: underline;
+      margin: 0 4px;
+    }
+
+    .section-box {
+      border: 1.5px solid #000000;
+      padding: 14px;
+      margin-bottom: 18px;
+      background-color: #FFFFFF;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin: 0 0 10px 0;
+      letter-spacing: 0.5px;
+    }
+
+    .season-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .season-btn {
+      font-size: 12px;
+      font-weight: bold;
+      padding: 5px 12px;
+      border: 1.5px solid #000000;
+      background-color: #FFFFFF;
+      color: #000000;
+      cursor: pointer;
+    }
+
+    .season-btn.active {
+      background-color: #000000;
+      color: #FFFFFF;
+    }
+
+    .peek-row {
+      border: 1.5px solid #000000;
+      padding: 10px 12px;
+      text-align: left;
+      background-color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    .peek-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .peek-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .peek-title {
+      font-size: 13px;
+      font-weight: bold;
+      margin: 0 0 2px 0;
+    }
+
+    .peek-sub {
+      font-size: 11px;
+      color: #333333;
+      margin: 0;
+    }
+
+    .watch-btn {
+      font-size: 12px;
+      font-weight: bold;
+      padding: 4px 10px;
+      border: 1.5px solid #000000;
+      background-color: #F2F2F2;
+      color: #000000;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .watch-btn:hover {
+      background-color: #FFFF00;
+    }
+
+    .player-slot {
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .player-slot iframe {
+      max-width: 100%;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .empty-msg {
+      font-size: 12px;
+      padding: 12px 6px;
+      margin: 0;
+    }
+
+    .footer-note {
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    .footer-note a {
+      color: #0000EE;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-frame">
+    <div class="site-title">OBJECTS.TV - SNEAK PEEKS</div>
+    <div class="site-sub">Early previews and clips from Objects 7b: Collapsed</div>
+
+    <nav class="nav-bar">
+      <a href="index.html">Main page</a>
+      <a href="games.html">Games</a>
+      <a href="episodes.html">Episodes</a>
+      <a href="cast.html">Cast</a>
+      <a href="ep_new.html">Episode countdown</a>
+      <a href="watch.html">Watch episodes</a>
+    </nav>
+
+    <div class="section-box">
+      <div class="section-label">SNEAK PEEKS</div>
+
+      <div class="season-tabs">
+        <button type="button" class="season-btn active" data-season="1">SEASON 1</button>
+        <button type="button" class="season-btn" data-season="2">SEASON 2</button>
+        <button type="button" class="season-btn" data-season="3">SEASON 3</button>
+      </div>
+
+      <div id="sneak-peek-list"></div>
+    </div>
+
+    <div class="footer-note">
+      <a href="https://www.youtube.com/@teardropgaming2763" target="_blank">@teardropgaming2763</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const embedHtml = `<iframe width="560" height="315" src="https://www.youtube.com/embed/WlGZ_9pxNMg?si=TCRxFtQO4EONJR2i" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+
+      const sneakPeeksBySeason = {
+        1: [
+          {
+            id: "objects-7b-collapsed-peek",
+            title: "Objects 7b: Collapsed — Sneak Peek",
+            meta: "Season 1 • The Voided contestants • https://youtu.be/WlGZ_9pxNMg",
+            iframeHtml: embedHtml
+          }
+        ],
+        2: [],
+        3: []
+      };
+
+      const listEl = document.getElementById("sneak-peek-list");
+      const tabButtons = document.querySelectorAll(".season-btn");
+      let activeSeason = "1";
+
+      function renderSeason(season) {
+        activeSeason = season;
+        const items = sneakPeeksBySeason[season] || [];
+        listEl.innerHTML = "";
+
+        if (items.length === 0) {
+          listEl.innerHTML = `<p class="empty-msg">No sneak peeks listed for Season ${season} yet.</p>`;
+          return;
+        }
+
+        items.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "peek-row";
+
+          const top = document.createElement("div");
+          top.className = "peek-top";
+
+          const info = document.createElement("div");
+          const title = document.createElement("div");
+          title.className = "peek-title";
+          title.textContent = item.title;
+
+          const sub = document.createElement("div");
+          sub.className = "peek-sub";
+          sub.textContent = item.meta;
+
+          info.appendChild(title);
+          info.appendChild(sub);
+
+          const watchBtn = document.createElement("button");
+          watchBtn.type = "button";
+          watchBtn.className = "watch-btn";
+          watchBtn.textContent = "Watch";
+
+          const playerSlot = document.createElement("div");
+          playerSlot.className = "player-slot";
+
+          watchBtn.addEventListener("click", function () {
+            const isLoaded = playerSlot.innerHTML.trim() !== "";
+            if (isLoaded) {
+              playerSlot.innerHTML = "";
+              watchBtn.textContent = "Watch";
+            } else {
+              playerSlot.innerHTML = item.iframeHtml;
+              watchBtn.textContent = "Hide";
+            }
+          });
+
+          top.appendChild(info);
+          top.appendChild(watchBtn);
+          row.appendChild(top);
+          row.appendChild(playerSlot);
+          listEl.appendChild(row);
+        });
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", function () {
+          tabButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderSeason(btn.dataset.season);
+        });
+      });
+
+      renderSeason(activeSeason);
+    })();
+  </script>
+
+</body>
+</html>
