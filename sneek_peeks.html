@@ -1,176 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>OBJECTS.TV - SNEAK PEEKS</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Objects.tv - Sneek Peeks</title>
+  <link rel="stylesheet" href="style.css" />
   <style>
     body {
-      background-color: #FFFFFF;
-      color: #000000;
-      font-family: Arial, Helvetica, sans-serif;
-      text-align: center;
       margin: 0;
-      padding: 20px 10px;
-    }
-
-    .page-frame {
-      max-width: 580px;
-      margin: 0 auto;
-      border: 2px solid #000000;
-      padding: 16px 20px 24px 20px;
-      box-sizing: border-box;
-      background-color: #FFFFFF;
-    }
-
-    .site-title {
-      font-size: 20px;
-      font-weight: bold;
-      letter-spacing: 1px;
-      margin: 0 0 4px 0;
-      text-transform: uppercase;
-    }
-
-    .site-sub {
-      font-size: 13px;
-      margin: 0 0 10px 0;
+      padding: 0;
+      font-family: sans-serif;
     }
 
     .nav-bar {
-      font-size: 12px;
-      margin-bottom: 16px;
-    }
-
-    .nav-bar a {
-      color: #0000EE;
-      text-decoration: underline;
-      margin: 0 4px;
-    }
-
-    .section-box {
-      border: 1.5px solid #000000;
-      padding: 14px;
-      margin-bottom: 18px;
-      background-color: #FFFFFF;
-    }
-
-    .section-label {
-      font-size: 13px;
-      font-weight: bold;
-      text-transform: uppercase;
-      margin: 0 0 10px 0;
-      letter-spacing: 0.5px;
-    }
-
-    .season-tabs {
       display: flex;
       justify-content: center;
-      gap: 6px;
-      margin-bottom: 14px;
+      gap: 12px;
+      padding: 12px;
       flex-wrap: wrap;
     }
 
-    .season-btn {
-      font-size: 12px;
+    .custom-btn {
+      display: inline-block;
+      padding: 14px 28px;
+      background-color: #111111;
+      color: #ffffff;
+      text-decoration: none;
+      font-family: sans-serif;
       font-weight: bold;
-      padding: 5px 12px;
-      border: 1.5px solid #000000;
-      background-color: #FFFFFF;
-      color: #000000;
+      font-size: 16px;
+      border-radius: 6px;
+      border: none;
       cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
     }
 
-    .season-btn.active {
-      background-color: #000000;
-      color: #FFFFFF;
+    .custom-btn:hover {
+      background-color: #333333;
+      transform: translateY(-2px);
     }
 
-    .peek-row {
-      border: 1.5px solid #000000;
-      padding: 10px 12px;
-      text-align: left;
-      background-color: #FFFFFF;
-      margin-bottom: 10px;
+    .site-banner {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      height: 180px;
+      overflow: hidden;
     }
 
-    .peek-row:last-child {
-      margin-bottom: 0;
-    }
-
-    .peek-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .peek-title {
-      font-size: 13px;
-      font-weight: bold;
-      margin: 0 0 2px 0;
-    }
-
-    .peek-sub {
-      font-size: 11px;
-      color: #333333;
-      margin: 0;
-    }
-
-    .watch-btn {
-      font-size: 12px;
-      font-weight: bold;
-      padding: 4px 10px;
-      border: 1.5px solid #000000;
-      background-color: #F2F2F2;
-      color: #000000;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .watch-btn:hover {
-      background-color: #FFFF00;
-    }
-
-    .player-slot {
-      margin-top: 12px;
-      text-align: center;
-    }
-
-    .player-slot iframe {
-      max-width: 100%;
+    .site-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
       display: block;
-      margin: 0 auto;
     }
 
-    .empty-msg {
-      font-size: 12px;
-      padding: 12px 6px;
-      margin: 0;
+    .home-container {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 16px;
     }
 
-    .footer-note {
-      font-size: 12px;
-      margin-top: 8px;
+    .home-header {
+      text-align: center;
+      margin-bottom: 28px;
     }
 
-    .footer-note a {
-      color: #0000EE;
+    .info-section {
+      border: 2px solid #111111;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      background-color: #f9f9f9;
+    }
+
+    .info-section h2,
+    .info-section h1 {
+      margin-top: 0;
     }
   </style>
 </head>
 <body>
 
-  <div class="page-frame">
-    <div class="site-title">OBJECTS.TV - SNEAK PEEKS</div>
-    <div class="site-sub">Early previews and clips from Objects 7b: Collapsed</div>
-
     <nav class="nav-bar">
-      <a href="index.html">Main page</a>
-      <a href="games.html">Games</a>
-      <a href="episodes.html">Episodes</a>
-      <a href="cast.html">Cast</a>
-      <a href="ep_new.html">Episode countdown</a>
-      <a href="watch.html">Watch episodes</a>
-    </nav>
+    <a href="index.html" class="custom-btn">Main page</a>
+    <a href="games.html" class="custom-btn">Games</a>
+    <a href="episodes.html" class="custom-btn">Episodes</a>
+    <a href="cast.html" class="custom-btn">Cast</a>
+    <a href="team.html" class="custom-btn">Team</a>
+    <a href="ep_new.html" class="custom-btn">Episode countdown</a>
+    <a href="watch.html" class="custom-btn">Watch episodes</a>
+      <a href="assets.html" class=custom-btn>Assets
+  </nav>
+
+  <!-- PNG Banner -->
+  <div class="site-banner">
+    <img src="TDGAP_2_SC.jpeg" alt="Objects.tv Banner" />
+  </div>
 
     <div class="section-box">
       <div class="section-label">SNEAK PEEKS</div>
