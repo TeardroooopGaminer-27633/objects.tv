@@ -6,10 +6,16 @@
   <title>Objects.tv - Episodes</title>
   <link rel="stylesheet" href="style.css" />
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       padding: 0;
       font-family: sans-serif;
+      background-color: #ffffff;
+      color: #111111;
     }
 
     .nav-bar {
@@ -41,8 +47,7 @@
     }
 
     .site-banner {
-      width: 100vw;
-      margin-left: calc(50% - 50vw);
+      width: 100%;
       height: 180px;
       overflow: hidden;
     }
@@ -55,34 +60,128 @@
       display: block;
     }
 
-    .home-container {
-      max-width: 900px;
-      margin: 30px auto;
-      padding: 0 16px;
+    .episodes-container {
+      max-width: 1050px;
+      margin: 28px auto;
+      padding: 0 16px 40px;
     }
 
-    .home-header {
+    .season-filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .season-btn {
+      padding: 10px 16px;
+      background-color: #eeeeee;
+      color: #111111;
+      border: 2px solid #111111;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .season-btn:hover {
+      background-color: #dddddd;
+      transform: translateY(-1px);
+    }
+
+    .season-btn.active {
+      background-color: #111111;
+      color: #ffffff;
+    }
+
+    .watch-cta-bar {
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
-    .info-section {
+    .watch-red-btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background-color: #d62828;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+      border-radius: 6px;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .watch-red-btn:hover {
+      background-color: #b51d1d;
+      transform: translateY(-2px);
+    }
+
+    .episodes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .episode-card {
       border: 2px solid #111111;
       border-radius: 10px;
-      padding: 20px;
-      margin-bottom: 20px;
+      padding: 18px;
       background-color: #f9f9f9;
+      text-align: left;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .info-section h2,
-    .info-section h1 {
-      margin-top: 0;
+    .episode-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .episode-card.hidden {
+      display: none;
+    }
+
+    .season-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      background-color: #111111;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: bold;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .badge-shorts {
+      background-color: #1d4ed8;
+    }
+
+    .badge-specials {
+      background-color: #b45309;
+    }
+
+    .badge-deleted {
+      background-color: #6b21a8;
+    }
+
+    .episode-card h2 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      color: #111111;
+    }
+
+    .episode-card p {
+      margin: 0;
+      font-size: 14px;
+      color: #444444;
+      line-height: 1.4;
     }
   </style>
 </head>
 <body>
 
-    <nav class="nav-bar">
+  <nav class="nav-bar">
     <a href="index.html" class="custom-btn">Main page</a>
     <a href="games.html" class="custom-btn">Games</a>
     <a href="episodes.html" class="custom-btn">Episodes</a>
@@ -90,7 +189,7 @@
     <a href="team.html" class="custom-btn">Team</a>
     <a href="ep_new.html" class="custom-btn">Episode countdown</a>
     <a href="watch.html" class="custom-btn">Watch episodes</a>
-      <a href="assets.html" class=custom-btn>Assets</a>
+    <a href="assets.html" class="custom-btn">Assets</a>
   </nav>
 
   <!-- PNG Banner -->
@@ -174,7 +273,7 @@
         <h2>Objects 7b: Collapsed</h2>
         <p>Upcoming episode, december 12 at 10am..</p>
       </article>
-      
+
       <!-- SEASON 2 -->
       <article class="episode-card" data-season="s2">
         <span class="season-badge">Season 2: Objects Revolution</span>
