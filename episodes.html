@@ -10,8 +10,6 @@
       margin: 0;
       padding: 0;
       font-family: sans-serif;
-      background-color: #ffffff;
-      color: #111111;
     }
 
     .nav-bar {
@@ -47,7 +45,6 @@
       margin-left: calc(50% - 50vw);
       height: 180px;
       overflow: hidden;
-      margin-bottom: 24px;
     }
 
     .site-banner img {
@@ -58,154 +55,34 @@
       display: block;
     }
 
-    .episodes-container {
-      max-width: 1120px;
-      margin: 0 auto 40px auto;
+    .home-container {
+      max-width: 900px;
+      margin: 30px auto;
       padding: 0 16px;
     }
 
-    .season-filter-bar {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
+    .home-header {
+      text-align: center;
+      margin-bottom: 28px;
     }
 
-    .season-btn {
-      padding: 12px 22px;
-      background-color: #ffffff;
-      color: #111111;
+    .info-section {
       border: 2px solid #111111;
-      border-radius: 8px;
-      font-family: sans-serif;
-      font-weight: bold;
-      font-size: 15px;
-      cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      background-color: #f9f9f9;
     }
 
-    .season-btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .season-btn.active {
-      background-color: #0b63ce;
-      color: #ffffff;
-      border-color: #0b63ce;
-    }
-
-    .season-btn[data-filter="shorts"].active {
-      background-color: #16a34a;
-      border-color: #16a34a;
-    }
-
-    .season-btn[data-filter="specials"].active {
-      background-color: #d97706;
-      border-color: #d97706;
-    }
-
-    .season-btn[data-filter="deleted"].active {
-      background-color: #7c3aed;
-      border-color: #7c3aed;
-    }
-
-    .watch-cta-bar {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 26px;
-    }
-
-    .watch-red-btn {
-      display: inline-block;
-      padding: 13px 26px;
-      background-color: #c81e1e;
-      color: #ffffff;
-      text-decoration: none;
-      font-family: sans-serif;
-      font-weight: bold;
-      font-size: 16px;
-      border-radius: 8px;
-      border: 2px solid #9b1c1c;
-      transition: background-color 0.2s ease, transform 0.1s ease;
-    }
-
-    .watch-red-btn:hover {
-      background-color: #a81616;
-      transform: translateY(-2px);
-    }
-
-    .episodes-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    @media (max-width: 900px) {
-      .episodes-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 600px) {
-      .episodes-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .episode-card {
-      border: 2px solid #111111;
-      border-radius: 14px;
-      padding: 22px 24px;
-      background-color: #ffffff;
-      box-sizing: border-box;
-    }
-
-    .season-badge {
-      display: inline-block;
-      background-color: #0b63ce;
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: bold;
-      padding: 5px 12px;
-      border-radius: 6px;
-      margin-bottom: 12px;
-    }
-
-    .badge-shorts {
-      background-color: #16a34a;
-    }
-
-    .badge-specials {
-      background-color: #d97706;
-    }
-
-    .badge-deleted {
-      background-color: #7c3aed;
-    }
-
-    .episode-card h2 {
-      margin: 0 0 10px 0;
-      font-size: 24px;
-      line-height: 1.25;
-      color: #111111;
-    }
-
-    .episode-card p {
-      margin: 0;
-      font-size: 15px;
-      line-height: 1.45;
-      color: #444444;
-    }
-
-    .hidden {
-      display: none;
+    .info-section h2,
+    .info-section h1 {
+      margin-top: 0;
     }
   </style>
 </head>
 <body>
 
-  <nav class="nav-bar">
+    <nav class="nav-bar">
     <a href="index.html" class="custom-btn">Main page</a>
     <a href="games.html" class="custom-btn">Games</a>
     <a href="episodes.html" class="custom-btn">Episodes</a>
@@ -213,7 +90,13 @@
     <a href="team.html" class="custom-btn">Team</a>
     <a href="ep_new.html" class="custom-btn">Episode countdown</a>
     <a href="watch.html" class="custom-btn">Watch episodes</a>
+      <a href="assets.html" class=custom-btn>Assets
   </nav>
+
+  <!-- PNG Banner -->
+  <div class="site-banner">
+    <img src="TDGAP_2_SC.jpeg" alt="Objects.tv Banner" />
+  </div>
 
   <!-- PNG Banner -->
   <div class="site-banner">
